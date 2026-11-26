@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mecano Aventura Kids - Aprende Mecanografía</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -12,19 +13,6 @@
 <body>
   <div class="game-container">
     <div class="background-fallback"></div>
-
-    <video
-      id="background-video"
-      class="background-video"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="auto"
-    >
-      <source src="assets/animated_bg.mp4" type="video/mp4" />
-      Tu navegador no soporta vídeo HTML5.
-    </video>
 
     <div class="overlay">
       <!-- Barra superior accesible: Nivel, Estadísticas y Opciones (Nunca desaparece con zoom) -->
@@ -84,9 +72,12 @@
         <!-- Panel de la Mascota Roby -->
         <div class="mascot-stage" id="mascot-stage" aria-label="Profesor Roby">
           <div class="mascot-avatar-wrapper" id="mascot-avatar-wrapper" title="¡Haz clic en Roby para hablar o jugar!">
-            <img id="mascot-avatar" class="mascot-avatar mascot-idle" src="assets/robot_happy.png" alt="Roby, tu profesor de mecanografía" />
-            <div class="mascot-badge badge-happy" id="mascot-badge">Roby 🤖</div>
-            <div class="mascot-belt-tag" id="mascot-belt-tag">🥋 Cinturón Blanco</div>
+            <img id="mascot-avatar" class="mascot-avatar mascot-idle" src="assets/robot_happy.webp" alt="Roby, tu profesor de mecanografía" />
+            <div class="mascot-nameplate" id="mascot-nameplate">
+              <span class="mascot-badge badge-happy" id="mascot-badge">Roby 🤖</span>
+              <span class="nameplate-sep" aria-hidden="true">·</span>
+              <span class="mascot-belt-tag belt-blanco" id="mascot-belt-tag">🥋⚪ Blanco</span>
+            </div>
           </div>
           <div class="mascot-speech-container">
             <div class="mascot-bubble" id="mascot-bubble">
@@ -98,10 +89,15 @@
                 <button id="mascot-speak-btn" class="mascot-audio-btn" title="Escuchar a Roby" aria-label="Escuchar explicación de Roby">🔊</button>
               </div>
             </div>
-            <div class="mascot-tip-bar" id="mascot-tip-bar" role="button" tabindex="0" title="Haz clic para ver otro consejo de Roby">
-              <span class="tip-icon" id="tip-icon">💡</span>
-              <span id="mascot-lesson-tip" class="tip-text">Coloca tus dedos índices en la F y la J. ¡Tienen marquitas para descansar las manos ahí!</span>
+            <div class="mascot-tip-controls">
+              <button type="button" class="tip-toggle-btn" id="tip-toggle-btn" aria-expanded="false" aria-controls="mascot-tip-bar">
+                <span>💡 Consejo de Roby</span>
+                <span class="tip-chevron" id="tip-chevron">▾</span>
+              </button>
               <button class="tip-next-btn" id="tip-next-btn" title="Ver otro consejo" aria-label="Ver otro consejo">🔄</button>
+            </div>
+            <div class="mascot-tip-bar is-collapsed" id="mascot-tip-bar" role="region" aria-label="Consejo de Roby">
+              <span id="mascot-lesson-tip" class="tip-text">Coloca tus dedos índices en la F y la J. ¡Tienen marquitas para descansar las manos ahí!</span>
             </div>
           </div>
         </div>
@@ -118,259 +114,358 @@
         </div>
       </div>
 
-            <!-- Guía interactiva: Manitas a los lados del teclado -->
+            <!-- Guía interactiva: Manitas SVG ilustradas a los lados del teclado -->
       <section class="finger-guide-bar" id="finger-guide-bar" aria-label="Guía interactiva de manitas y teclado">
         <div class="hand-card" id="hand-card-left">
           <div class="hand-card-title">Mano Izquierda</div>
           <div class="hand-illustration">
-            <svg viewBox="0 0 670 850" class="realistic-hand-svg cartoon-hand" id="hand-svg-left" aria-hidden="true">
-              <!-- Imagen fotorrealista de la mano izquierda -->
-              <image href="assets/hand_left_realistic.png" x="0" y="0" width="670" height="850" />
+            <svg viewBox="0 0 220 240" class="cartoon-hand" id="hand-svg-left" aria-hidden="true">
+              <defs>
+                <linearGradient id="cartoon-skin-left" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff4e8" />
+                  <stop offset="55%" stop-color="#ffd5b0" />
+                  <stop offset="100%" stop-color="#f5b482" />
+                </linearGradient>
+                <linearGradient id="palm-blend-left" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffd8b5" />
+                  <stop offset="65%" stop-color="#ffcfa6" />
+                  <stop offset="100%" stop-color="#f2ae7c" />
+                </linearGradient>
+              </defs>
 
-              <!-- Sensores táctiles interactivos alineados con cada uña/yema -->
+              <ellipse cx="106" cy="230" rx="52" ry="6" fill="#000" opacity="0.22" />
+
               <!-- Meñique lp (Rosa) -->
-              <g class="finger-unit" id="fg-lp" data-finger="lp" transform="translate(54, 264)">
-                <circle class="finger-pulse-ring tip-lp" cx="0" cy="0" r="26" stroke="#ff6b81" />
-                <circle class="finger-tip-pad tip-lp" cx="0" cy="0" r="24" />
-                <ellipse class="finger-tip-shine" cx="-7" cy="-7" rx="8" ry="5" />
+              <g class="finger-unit" id="fg-lp" data-finger="lp" transform="rotate(-6 48 148)">
+                <rect class="finger-halo" x="33" y="64" width="30" height="72" rx="15" />
+                <path class="finger-body" d="M 36 154 L 36 80 C 36 64, 59 64, 59 80 L 59 154 Z" />
+                <path class="finger-joint" d="M 41 106 Q 47.5 109 54 106" />
+                <rect class="finger-tip-pad tip-lp" x="39.5" y="70" width="16" height="19" rx="8" />
+                <ellipse class="finger-tip-shine" cx="44.5" cy="76" rx="2.5" ry="4" />
               </g>
 
               <!-- Anular lr (Naranja) -->
-              <g class="finger-unit" id="fg-lr" data-finger="lr" transform="translate(182, 104)">
-                <circle class="finger-pulse-ring tip-lr" cx="0" cy="0" r="28" stroke="#ff9f43" />
-                <circle class="finger-tip-pad tip-lr" cx="0" cy="0" r="26" />
-                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="5.5" />
+              <g class="finger-unit" id="fg-lr" data-finger="lr" transform="rotate(-2 76 142)">
+                <rect class="finger-halo" x="60" y="38" width="32" height="92" rx="16" />
+                <path class="finger-body" d="M 63 150 L 63 54 C 63 36, 89 36, 89 54 L 89 150 Z" />
+                <path class="finger-joint" d="M 69 86 Q 76 89 83 86" />
+                <rect class="finger-tip-pad tip-lr" x="67" y="42" width="18" height="21" rx="9" />
+                <ellipse class="finger-tip-shine" cx="72.5" cy="49" rx="2.8" ry="4.5" />
               </g>
 
               <!-- Corazón lm (Amarillo) -->
-              <g class="finger-unit" id="fg-lm" data-finger="lm" transform="translate(310, 54)">
-                <circle class="finger-pulse-ring tip-lm" cx="0" cy="0" r="30" stroke="#ffd32a" />
-                <circle class="finger-tip-pad tip-lm" cx="0" cy="0" r="28" />
-                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="6" />
+              <g class="finger-unit" id="fg-lm" data-finger="lm">
+                <rect class="finger-halo" x="92" y="18" width="34" height="108" rx="17" />
+                <path class="finger-body" d="M 95 148 L 95 36 C 95 17, 123 17, 123 36 L 123 148 Z" />
+                <path class="finger-joint" d="M 101 72 Q 109 75 117 72" />
+                <rect class="finger-tip-pad tip-lm" x="99.5" y="23" width="19" height="22" rx="9.5" />
+                <ellipse class="finger-tip-shine" cx="105.5" cy="30" rx="3" ry="4.8" />
               </g>
 
               <!-- Índice li (Verde) -->
-              <g class="finger-unit" id="fg-li" data-finger="li" transform="translate(458, 112)">
-                <circle class="finger-pulse-ring tip-li" cx="0" cy="0" r="28" stroke="#2ed573" />
-                <circle class="finger-tip-pad tip-li" cx="0" cy="0" r="26" />
-                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="5.5" />
+              <g class="finger-unit" id="fg-li" data-finger="li" transform="rotate(3 141 144)">
+                <rect class="finger-halo" x="124" y="39" width="34" height="92" rx="17" />
+                <path class="finger-body" d="M 127 152 L 127 56 C 127 37, 155 37, 155 56 L 155 152 Z" />
+                <path class="finger-joint" d="M 133 88 Q 141 91 149 88" />
+                <rect class="finger-tip-pad tip-li" x="131.5" y="44" width="19" height="21" rx="9.5" />
+                <ellipse class="finger-tip-shine" cx="137.5" cy="50.5" rx="3" ry="4.5" />
               </g>
 
               <!-- Pulgar thumb-left (Azul) -->
-              <g class="finger-unit" id="fg-thumb-l" data-finger="thumb" transform="translate(622, 416)">
-                <circle class="finger-pulse-ring tip-thumb" cx="0" cy="0" r="28" stroke="#54a0ff" />
-                <circle class="finger-tip-pad tip-thumb" cx="0" cy="0" r="26" />
-                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="5.5" />
+              <g class="finger-unit" id="fg-thumb-l" data-finger="thumb">
+                <path class="finger-halo" d="M 142 186 C 160 166, 178 140, 192 128 C 204 122, 214 134, 206 149 C 194 170, 174 196, 148 208 Z" />
+                <path class="finger-body" d="M 136 184 C 154 166, 175 142, 187 131 C 197 122, 212 133, 203 149 C 192 169, 170 197, 140 212 Z" />
+                <path class="finger-joint" d="M 173 158 Q 180 161 186 167" />
+                <g transform="translate(194, 140) rotate(34)">
+                  <rect class="finger-tip-pad tip-thumb" x="-8" y="-10" width="16" height="19" rx="8" />
+                  <ellipse class="finger-tip-shine" cx="-2.5" cy="-4" rx="2.5" ry="4" />
+                </g>
               </g>
+
+              <!-- Palma y muñeca integrada -->
+              <path class="hand-palm" d="M 38 142 C 38 124, 156 122, 160 148 C 163 172, 155 198, 140 218 L 138 232 C 120 236, 92 236, 72 232 L 70 216 C 48 196, 38 168, 38 142 Z" />
+              <path class="hand-palm-outline" d="M 39 144 C 38 170, 48 196, 70 216 L 72 231 M 138 231 L 140 218 C 148 208, 155 195, 158 180" />
+              <path class="hand-palm-outline" d="M 159 148 C 160 156, 160 164, 159 172" />
+              <path class="palm-crease" d="M 55 144 Q 78 138 102 140 Q 128 139 148 145" />
+              <path class="palm-crease" d="M 68 182 Q 98 196 130 182" />
+
+              <!-- Brazalete de muñeca -->
+              <rect class="wrist-band wrist-band-left" x="66" y="218" width="76" height="14" rx="7" />
+              <circle cx="104" cy="225" r="3" fill="#ffd32a" />
             </svg>
           </div>
         </div>
 
-        <!-- Columna Central: Indicador de dedo + Teclado en pantalla -->
+        <!-- Columna Central: Indicador simplificado de dedo + Teclado ISO-ES -->
         <div class="keyboard-center-wrapper">
-          <!-- Indicador Central Dinámico para 6 años -->
-        <div class="current-finger-hint" id="current-finger-hint">
-          <div class="hint-direction-banner" id="hint-direction-banner">
-            <span class="hint-arrow" id="hint-arrow-left">👈</span>
-            <span id="hint-hand-name" class="hint-hand-name">Mano Izquierda</span>
-            <span class="hint-arrow" id="hint-arrow-right">👉</span>
+          <div class="current-finger-hint" id="current-finger-hint">
+            <span class="hint-hand-pill" id="hint-hand-name">👈 Mano Izquierda</span>
+            <span class="hint-divider" id="hint-divider">·</span>
+            <span id="hint-finger-badge" class="hint-badge dot-li">🟢 Dedo Índice Verde</span>
           </div>
-          <div class="hint-action-row">
-            <span id="hint-finger-badge" class="hint-badge dot-li">¡Usa el dedo que brilla!</span>
-          </div>
-          <div class="hint-visual-helper" id="hint-visual-helper">
-            ⭐ Mira la manita iluminada
+
+          <!-- Teclado español ISO-ES proporcional -->
+          <div class="keyboard keyboard-infantil" id="keyboard" aria-label="Teclado español en pantalla">
+            <!-- Fila 1: Números (offset 0) -->
+            <div class="keyboard-row keyboard-row-1">
+              <div class="key key-adult-only key-preserve-slot" data-key="º" data-finger="lp" aria-label="ordinal masculino, femenino y barra invertida">
+                <div class="key-label">
+                  <span class="key-label-primary">º</span>
+                  <span class="key-label-secondary">ª</span>
+                  <span class="key-label-tertiary">\</span>
+                </div>
+              </div>
+              <div class="key" data-key="1" data-finger="lp" aria-label="1, exclamación y barra vertical">
+                <div class="key-label">
+                  <span class="key-label-primary">1</span>
+                  <span class="key-label-secondary">!</span>
+                  <span class="key-label-tertiary">|</span>
+                </div>
+              </div>
+              <div class="key" data-key="2" data-finger="lr" aria-label="2, comillas y arroba">
+                <div class="key-label">
+                  <span class="key-label-primary">2</span>
+                  <span class="key-label-secondary">"</span>
+                  <span class="key-label-tertiary">@</span>
+                </div>
+              </div>
+              <div class="key" data-key="3" data-finger="lm" aria-label="3, punto medio y almohadilla">
+                <div class="key-label">
+                  <span class="key-label-primary">3</span>
+                  <span class="key-label-secondary">·</span>
+                  <span class="key-label-tertiary">#</span>
+                </div>
+              </div>
+              <div class="key" data-key="4" data-finger="li" aria-label="4, dólar y virgulilla">
+                <div class="key-label">
+                  <span class="key-label-primary">4</span>
+                  <span class="key-label-secondary">$</span>
+                  <span class="key-label-tertiary">~</span>
+                </div>
+              </div>
+              <div class="key" data-key="5" data-finger="li" aria-label="5 y porcentaje">
+                <div class="key-label">
+                  <span class="key-label-primary">5</span>
+                  <span class="key-label-secondary">%</span>
+                </div>
+              </div>
+              <div class="key" data-key="6" data-finger="ri" aria-label="6 y ampersand">
+                <div class="key-label">
+                  <span class="key-label-primary">6</span>
+                  <span class="key-label-secondary">&amp;</span>
+                </div>
+              </div>
+              <div class="key" data-key="7" data-finger="ri" aria-label="7 y barra">
+                <div class="key-label">
+                  <span class="key-label-primary">7</span>
+                  <span class="key-label-secondary">/</span>
+                </div>
+              </div>
+              <div class="key" data-key="8" data-finger="rm" aria-label="8 y paréntesis abierto">
+                <div class="key-label">
+                  <span class="key-label-primary">8</span>
+                  <span class="key-label-secondary">(</span>
+                </div>
+              </div>
+              <div class="key" data-key="9" data-finger="rr" aria-label="9 y paréntesis cerrado">
+                <div class="key-label">
+                  <span class="key-label-primary">9</span>
+                  <span class="key-label-secondary">)</span>
+                </div>
+              </div>
+              <div class="key" data-key="0" data-finger="rp" aria-label="0 e igual">
+                <div class="key-label">
+                  <span class="key-label-primary">0</span>
+                  <span class="key-label-secondary">=</span>
+                </div>
+              </div>
+              <div class="key" data-key="'" data-finger="rp" aria-label="apóstrofo e interrogación de cierre">
+                <div class="key-label">
+                  <span class="key-label-primary">'</span>
+                  <span class="key-label-secondary">?</span>
+                </div>
+              </div>
+              <div class="key" data-key="¡" data-finger="rp" aria-label="exclamación e interrogación de apertura">
+                <div class="key-label">
+                  <span class="key-label-primary">¡</span>
+                  <span class="key-label-secondary">¿</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fila 2: QWERTY (offset 1.5u equivalente a Tab) -->
+            <div class="keyboard-row keyboard-row-2">
+              <div class="key" data-key="q" data-finger="lp"><div class="key-label"><span class="key-label-primary">Q</span></div></div>
+              <div class="key" data-key="w" data-finger="lr"><div class="key-label"><span class="key-label-primary">W</span></div></div>
+              <div class="key" data-key="e" data-finger="lm" aria-label="E y euro">
+                <div class="key-label">
+                  <span class="key-label-primary">E</span>
+                  <span class="key-label-tertiary">€</span>
+                </div>
+              </div>
+              <div class="key" data-key="r" data-finger="li"><div class="key-label"><span class="key-label-primary">R</span></div></div>
+              <div class="key" data-key="t" data-finger="li"><div class="key-label"><span class="key-label-primary">T</span></div></div>
+              <div class="key" data-key="y" data-finger="ri"><div class="key-label"><span class="key-label-primary">Y</span></div></div>
+              <div class="key" data-key="u" data-finger="ri"><div class="key-label"><span class="key-label-primary">U</span></div></div>
+              <div class="key" data-key="i" data-finger="rm"><div class="key-label"><span class="key-label-primary">I</span></div></div>
+              <div class="key" data-key="o" data-finger="rr"><div class="key-label"><span class="key-label-primary">O</span></div></div>
+              <div class="key" data-key="p" data-finger="rp"><div class="key-label"><span class="key-label-primary">P</span></div></div>
+              <div class="key key-adult-only" data-key="`" data-finger="rp" aria-label="acento grave, circunflejo y corchete abierto">
+                <div class="key-label">
+                  <span class="key-label-primary">`</span>
+                  <span class="key-label-secondary">^</span>
+                  <span class="key-label-tertiary">[</span>
+                </div>
+              </div>
+              <div class="key key-adult-only" data-key="+" data-finger="rp" aria-label="más, asterisco y corchete cerrado">
+                <div class="key-label">
+                  <span class="key-label-primary">+</span>
+                  <span class="key-label-secondary">*</span>
+                  <span class="key-label-tertiary">]</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fila 3: ASDF Fila Guía (offset 1.75u equivalente a Bloq Mayús) -->
+            <div class="keyboard-row keyboard-row-3">
+              <div class="key" data-key="a" data-finger="lp"><div class="key-label"><span class="key-label-primary">A</span></div></div>
+              <div class="key" data-key="s" data-finger="lr"><div class="key-label"><span class="key-label-primary">S</span></div></div>
+              <div class="key" data-key="d" data-finger="lm"><div class="key-label"><span class="key-label-primary">D</span></div></div>
+              <div class="key key-homemark" data-key="f" data-finger="li"><div class="key-label"><span class="key-label-primary">F</span></div></div>
+              <div class="key" data-key="g" data-finger="li"><div class="key-label"><span class="key-label-primary">G</span></div></div>
+              <div class="key" data-key="h" data-finger="ri"><div class="key-label"><span class="key-label-primary">H</span></div></div>
+              <div class="key key-homemark" data-key="j" data-finger="ri"><div class="key-label"><span class="key-label-primary">J</span></div></div>
+              <div class="key" data-key="k" data-finger="rm"><div class="key-label"><span class="key-label-primary">K</span></div></div>
+              <div class="key" data-key="l" data-finger="rr"><div class="key-label"><span class="key-label-primary">L</span></div></div>
+              <div class="key" data-key="ñ" data-finger="rp"><div class="key-label"><span class="key-label-primary">Ñ</span></div></div>
+              <div class="key key-accent" data-key="´" data-finger="rp" aria-label="acento, diéresis y llave abierta">
+                <div class="key-label">
+                  <span class="key-label-primary">´</span>
+                  <span class="key-label-secondary">¨</span>
+                  <span class="key-label-tertiary">{</span>
+                </div>
+              </div>
+              <div class="key key-adult-only" data-key="ç" data-finger="rp" aria-label="ce cedilla y llave cerrada">
+                <div class="key-label">
+                  <span class="key-label-primary">Ç</span>
+                  <span class="key-label-tertiary">}</span>
+                </div>
+              </div>
+              <div class="key key-enter u-150" data-key="Enter" data-finger="rp" aria-label="Intro">Intro</div>
+            </div>
+
+            <!-- Fila 4: ZXCV (Mayús Izq 1.25u + < > + Z..-) -->
+            <div class="keyboard-row keyboard-row-4">
+              <div class="key key-shift u-125" data-key="Shift" data-finger="lp" aria-label="Mayúscula izquierda">Mayús</div>
+              <div class="key key-adult-only key-preserve-slot" data-key="&lt;" data-finger="lp" aria-label="menor que y mayor que">
+                <div class="key-label">
+                  <span class="key-label-primary">&lt;</span>
+                  <span class="key-label-secondary">&gt;</span>
+                </div>
+              </div>
+              <div class="key" data-key="z" data-finger="lp"><div class="key-label"><span class="key-label-primary">Z</span></div></div>
+              <div class="key" data-key="x" data-finger="lr"><div class="key-label"><span class="key-label-primary">X</span></div></div>
+              <div class="key" data-key="c" data-finger="lm"><div class="key-label"><span class="key-label-primary">C</span></div></div>
+              <div class="key" data-key="v" data-finger="li"><div class="key-label"><span class="key-label-primary">V</span></div></div>
+              <div class="key" data-key="b" data-finger="li"><div class="key-label"><span class="key-label-primary">B</span></div></div>
+              <div class="key" data-key="n" data-finger="ri"><div class="key-label"><span class="key-label-primary">N</span></div></div>
+              <div class="key" data-key="m" data-finger="ri"><div class="key-label"><span class="key-label-primary">M</span></div></div>
+              <div class="key key-punct" data-key="," data-finger="rm" aria-label="coma y punto y coma">
+                <div class="key-label">
+                  <span class="key-label-primary">,</span>
+                  <span class="key-label-secondary">;</span>
+                </div>
+              </div>
+              <div class="key key-punct" data-key="." data-finger="rr" aria-label="punto y dos puntos">
+                <div class="key-label">
+                  <span class="key-label-primary">.</span>
+                  <span class="key-label-secondary">:</span>
+                </div>
+              </div>
+              <div class="key key-punct" data-key="-" data-finger="rp" aria-label="guion y guion bajo">
+                <div class="key-label">
+                  <span class="key-label-primary">-</span>
+                  <span class="key-label-secondary">_</span>
+                </div>
+              </div>
+              <div class="key key-shift u-250" data-key="Shift" data-finger="rp" aria-label="Mayúscula derecha">Mayús</div>
+            </div>
+
+            <!-- Fila 5: Espacio centrado bajo C V B N M -->
+            <div class="keyboard-row keyboard-row-5">
+              <div class="key key-ctrl key-adult-only key-preserve-slot u-175" data-key="Control" data-finger="lp" aria-label="Control izquierdo">Ctrl</div>
+              <div class="key key-alt key-adult-only key-preserve-slot u-175" data-key="Alt" data-finger="thumb-l" aria-label="Alt izquierdo">Alt</div>
+              <div class="key key-spacebar u-650" data-key=" " data-finger="thumb" aria-label="Espacio">Espacio</div>
+              <div class="key key-altgr key-adult-only key-preserve-slot u-175" data-key="AltGraph" data-finger="thumb-r" aria-label="Alt Gr">Alt Gr</div>
+              <div class="key key-ctrl key-adult-only key-preserve-slot u-175" data-key="Control" data-finger="rp" aria-label="Control derecho">Ctrl</div>
+            </div>
           </div>
         </div>
 
-          <!-- Teclado en pantalla -->
-          <div class="keyboard" id="keyboard" aria-label="Teclado en pantalla">
-<div class="keyboard-row">
-          <div class="key" data-key="1" data-finger="lp" aria-label="1, exclamación y barra vertical">
-            <div class="key-label">
-              <span class="key-label-primary">1</span>
-              <span class="key-label-secondary">!</span>
-              <span class="key-label-tertiary">|</span>
-            </div>
-          </div>
-          <div class="key" data-key="2" data-finger="lr" aria-label="2, comillas y arroba">
-            <div class="key-label">
-              <span class="key-label-primary">2</span>
-              <span class="key-label-secondary">"</span>
-              <span class="key-label-tertiary">@</span>
-            </div>
-          </div>
-          <div class="key" data-key="3" data-finger="lm" aria-label="3, punto medio y almohadilla">
-            <div class="key-label">
-              <span class="key-label-primary">3</span>
-              <span class="key-label-secondary">·</span>
-              <span class="key-label-tertiary">#</span>
-            </div>
-          </div>
-          <div class="key" data-key="4" data-finger="li" aria-label="4, dólar y virgulilla">
-            <div class="key-label">
-              <span class="key-label-primary">4</span>
-              <span class="key-label-secondary">$</span>
-              <span class="key-label-tertiary">~</span>
-            </div>
-          </div>
-          <div class="key" data-key="5" data-finger="li" aria-label="5 y porcentaje">
-            <div class="key-label">
-              <span class="key-label-primary">5</span>
-              <span class="key-label-secondary">%</span>
-            </div>
-          </div>
-          <div class="key" data-key="6" data-finger="ri" aria-label="6 y ampersand">
-            <div class="key-label">
-              <span class="key-label-primary">6</span>
-              <span class="key-label-secondary">&amp;</span>
-            </div>
-          </div>
-          <div class="key" data-key="7" data-finger="ri" aria-label="7 y barra">
-            <div class="key-label">
-              <span class="key-label-primary">7</span>
-              <span class="key-label-secondary">/</span>
-            </div>
-          </div>
-          <div class="key" data-key="8" data-finger="rm" aria-label="8 y paréntesis abierto">
-            <div class="key-label">
-              <span class="key-label-primary">8</span>
-              <span class="key-label-secondary">(</span>
-            </div>
-          </div>
-          <div class="key" data-key="9" data-finger="rr" aria-label="9 y paréntesis cerrado">
-            <div class="key-label">
-              <span class="key-label-primary">9</span>
-              <span class="key-label-secondary">)</span>
-            </div>
-          </div>
-          <div class="key" data-key="0" data-finger="rp" aria-label="0 y igual">
-            <div class="key-label">
-              <span class="key-label-primary">0</span>
-              <span class="key-label-secondary">=</span>
-            </div>
-          </div>
-          <div class="key" data-key="¿" data-finger="rp">¿</div>
-          <div class="key" data-key="?" data-finger="rp">?</div>
-        </div>
-        <div class="keyboard-row">
-          <div class="key" data-key="q" data-finger="lp">Q</div>
-          <div class="key" data-key="w" data-finger="lr">W</div>
-          <div class="key" data-key="e" data-finger="lm" aria-label="E y euro">
-            <div class="key-label">
-              <span class="key-label-primary">E</span>
-              <span class="key-label-tertiary">€</span>
-            </div>
-          </div>
-          <div class="key" data-key="r" data-finger="li">R</div>
-          <div class="key" data-key="t" data-finger="li">T</div>
-          <div class="key" data-key="y" data-finger="ri">Y</div>
-          <div class="key" data-key="u" data-finger="ri">U</div>
-          <div class="key" data-key="i" data-finger="rm">I</div>
-          <div class="key" data-key="o" data-finger="rr">O</div>
-          <div class="key" data-key="p" data-finger="rp">P</div>
-        </div>
-        <div class="keyboard-row">
-          <div class="key" data-key="a" data-finger="lp">A</div>
-          <div class="key" data-key="s" data-finger="lr">S</div>
-          <div class="key" data-key="d" data-finger="lm">D</div>
-          <div class="key key-homemark" data-key="f" data-finger="li">F</div>
-          <div class="key" data-key="g" data-finger="li">G</div>
-          <div class="key" data-key="h" data-finger="ri">H</div>
-          <div class="key key-homemark" data-key="j" data-finger="ri">J</div>
-          <div class="key" data-key="k" data-finger="rm">K</div>
-          <div class="key" data-key="l" data-finger="rr">L</div>
-          <div class="key" data-key="ñ" data-finger="rp">Ñ</div>
-          <div class="key key-accent" data-key="´" data-finger="rp" aria-label="acento, diéresis y llave abierta">
-            <div class="key-label">
-              <span class="key-label-primary">´</span>
-              <span class="key-label-secondary">¨</span>
-              <span class="key-label-tertiary">{</span>
-            </div>
-          </div>
-          <div class="key" data-key="ç" data-finger="rp" aria-label="ce cedilla">
-            <div class="key-label">
-              <span class="key-label-primary">Ç</span>
-              <span class="key-label-secondary">}</span>
-            </div>
-          </div>
-          <div class="key key-enter" data-key="Enter" data-finger="rp" aria-label="Intro">Intro</div>
-        </div>
-        <div class="keyboard-row">
-          <div class="key key-shift" data-key="Shift" data-finger="lp" aria-label="Mayúscula izquierda">Mayús</div>
-          <div class="key" data-key="z" data-finger="lp">Z</div>
-          <div class="key" data-key="x" data-finger="lr">X</div>
-          <div class="key" data-key="c" data-finger="lm">C</div>
-          <div class="key" data-key="v" data-finger="li">V</div>
-          <div class="key" data-key="b" data-finger="li">B</div>
-          <div class="key" data-key="n" data-finger="ri">N</div>
-          <div class="key" data-key="m" data-finger="ri">M</div>
-          <div class="key" data-key="," data-finger="rm" aria-label=", punto y coma">
-            <div class="key-label">
-              <span class="key-label-primary">,</span>
-              <span class="key-label-secondary">;</span>
-            </div>
-          </div>
-          <div class="key" data-key="." data-finger="rr" aria-label="punto y dos puntos">
-            <div class="key-label">
-              <span class="key-label-primary">.</span>
-              <span class="key-label-secondary">:</span>
-            </div>
-          </div>
-          <div class="key" data-key="-" data-finger="rp">- _</div>
-          <div class="key key-shift" data-key="Shift" data-finger="rp" aria-label="Mayúscula derecha">Mayús</div>
-        </div>
-        <div class="keyboard-row">
-          <div class="key key-ctrl" data-key="Control" data-finger="lp" aria-label="Control izquierdo">Ctrl</div>
-          <div class="key key-alt" data-key="Alt" data-finger="thumb-l" aria-label="Alt izquierdo">Alt</div>
-          <div class="key key-spacebar" data-key=" " data-finger="thumb" aria-label="Espacio">Espacio</div>
-          <div class="key key-altgr" data-key="AltGraph" data-finger="thumb-r" aria-label="Alt Gr">Alt Gr</div>
-          <div class="key key-ctrl" data-key="Control" data-finger="rp" aria-label="Control derecho">Ctrl</div>
-        </div>
-          </div>
-        </div>
-
-        <!-- Mano Derecha con 5 dedos -->
+        <!-- Mano Derecha SVG (Reflejo simétrico exacto) -->
         <div class="hand-card" id="hand-card-right">
           <div class="hand-card-title">Mano Derecha</div>
           <div class="hand-illustration">
-            <svg viewBox="0 0 670 850" class="realistic-hand-svg cartoon-hand" id="hand-svg-right" aria-hidden="true">
-              <!-- Imagen fotorrealista de la mano derecha -->
-              <image href="assets/hand_right_realistic.png" x="0" y="0" width="670" height="850" />
+            <svg viewBox="0 0 220 240" class="cartoon-hand" id="hand-svg-right" aria-hidden="true">
+              <g transform="translate(220, 0) scale(-1, 1)">
+                <ellipse cx="106" cy="230" rx="52" ry="6" fill="#000" opacity="0.22" />
 
-              <!-- Pulgar thumb-right (Azul) -->
-              <g class="finger-unit" id="fg-thumb-r" data-finger="thumb" transform="translate(52, 420)">
-                <circle class="finger-pulse-ring tip-thumb" cx="0" cy="0" r="28" stroke="#54a0ff" />
-                <circle class="finger-tip-pad tip-thumb" cx="0" cy="0" r="26" />
-                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="5.5" />
-              </g>
+                <!-- Meñique rp (Lila) -->
+                <g class="finger-unit" id="fg-rp" data-finger="rp" transform="rotate(-6 48 148)">
+                  <rect class="finger-halo" x="33" y="64" width="30" height="72" rx="15" />
+                  <path class="finger-body" d="M 36 154 L 36 80 C 36 64, 59 64, 59 80 L 59 154 Z" />
+                  <path class="finger-joint" d="M 41 106 Q 47.5 109 54 106" />
+                  <rect class="finger-tip-pad tip-rp" x="39.5" y="70" width="16" height="19" rx="8" />
+                  <ellipse class="finger-tip-shine" cx="44.5" cy="76" rx="2.5" ry="4" />
+                </g>
 
-              <!-- Índice ri (Celeste) -->
-              <g class="finger-unit" id="fg-ri" data-finger="ri" transform="translate(208, 116)">
-                <circle class="finger-pulse-ring tip-ri" cx="0" cy="0" r="28" stroke="#00d2d3" />
-                <circle class="finger-tip-pad tip-ri" cx="0" cy="0" r="26" />
-                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="5.5" />
-              </g>
+                <!-- Anular rr (Naranja) -->
+                <g class="finger-unit" id="fg-rr" data-finger="rr" transform="rotate(-2 76 142)">
+                  <rect class="finger-halo" x="60" y="38" width="32" height="92" rx="16" />
+                  <path class="finger-body" d="M 63 150 L 63 54 C 63 36, 89 36, 89 54 L 89 150 Z" />
+                  <path class="finger-joint" d="M 69 86 Q 76 89 83 86" />
+                  <rect class="finger-tip-pad tip-rr" x="67" y="42" width="18" height="21" rx="9" />
+                  <ellipse class="finger-tip-shine" cx="72.5" cy="49" rx="2.8" ry="4.5" />
+                </g>
 
-              <!-- Corazón rm (Amarillo) -->
-              <g class="finger-unit" id="fg-rm" data-finger="rm" transform="translate(360, 54)">
-                <circle class="finger-pulse-ring tip-rm" cx="0" cy="0" r="30" stroke="#ffd32a" />
-                <circle class="finger-tip-pad tip-rm" cx="0" cy="0" r="28" />
-                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="6" />
-              </g>
+                <!-- Corazón rm (Amarillo) -->
+                <g class="finger-unit" id="fg-rm" data-finger="rm">
+                  <rect class="finger-halo" x="92" y="18" width="34" height="108" rx="17" />
+                  <path class="finger-body" d="M 95 148 L 95 36 C 95 17, 123 17, 123 36 L 123 148 Z" />
+                  <path class="finger-joint" d="M 101 72 Q 109 75 117 72" />
+                  <rect class="finger-tip-pad tip-rm" x="99.5" y="23" width="19" height="22" rx="9.5" />
+                  <ellipse class="finger-tip-shine" cx="105.5" cy="30" rx="3" ry="4.8" />
+                </g>
 
-              <!-- Anular rr (Naranja) -->
-              <g class="finger-unit" id="fg-rr" data-finger="rr" transform="translate(480, 108)">
-                <circle class="finger-pulse-ring tip-rr" cx="0" cy="0" r="28" stroke="#ff9f43" />
-                <circle class="finger-tip-pad tip-rr" cx="0" cy="0" r="26" />
-                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="5.5" />
-              </g>
+                <!-- Índice ri (Celeste) -->
+                <g class="finger-unit" id="fg-ri" data-finger="ri" transform="rotate(3 141 144)">
+                  <rect class="finger-halo" x="124" y="39" width="34" height="92" rx="17" />
+                  <path class="finger-body" d="M 127 152 L 127 56 C 127 37, 155 37, 155 56 L 155 152 Z" />
+                  <path class="finger-joint" d="M 133 88 Q 141 91 149 88" />
+                  <rect class="finger-tip-pad tip-ri" x="131.5" y="44" width="19" height="21" rx="9.5" />
+                  <ellipse class="finger-tip-shine" cx="137.5" cy="50.5" rx="3" ry="4.5" />
+                </g>
 
-              <!-- Meñique rp (Lila) -->
-              <g class="finger-unit" id="fg-rp" data-finger="rp" transform="translate(612, 264)">
-                <circle class="finger-pulse-ring tip-rp" cx="0" cy="0" r="26" stroke="#a29bfe" />
-                <circle class="finger-tip-pad tip-rp" cx="0" cy="0" r="24" />
-                <ellipse class="finger-tip-shine" cx="-7" cy="-7" rx="8" ry="5" />
+                <!-- Pulgar thumb-right (Azul) -->
+                <g class="finger-unit" id="fg-thumb-r" data-finger="thumb">
+                  <path class="finger-halo" d="M 142 186 C 160 166, 178 140, 192 128 C 204 122, 214 134, 206 149 C 194 170, 174 196, 148 208 Z" />
+                  <path class="finger-body" d="M 136 184 C 154 166, 175 142, 187 131 C 197 122, 212 133, 203 149 C 192 169, 170 197, 140 212 Z" />
+                  <path class="finger-joint" d="M 173 158 Q 180 161 186 167" />
+                  <g transform="translate(194, 140) rotate(34)">
+                    <rect class="finger-tip-pad tip-thumb" x="-8" y="-10" width="16" height="19" rx="8" />
+                    <ellipse class="finger-tip-shine" cx="-2.5" cy="-4" rx="2.5" ry="4" />
+                  </g>
+                </g>
+
+                <!-- Palma y muñeca integrada -->
+                <path class="hand-palm" d="M 38 142 C 38 124, 156 122, 160 148 C 163 172, 155 198, 140 218 L 138 232 C 120 236, 92 236, 72 232 L 70 216 C 48 196, 38 168, 38 142 Z" />
+                <path class="hand-palm-outline" d="M 39 144 C 38 170, 48 196, 70 216 L 72 231 M 138 231 L 140 218 C 148 208, 155 195, 158 180" />
+                <path class="hand-palm-outline" d="M 159 148 C 160 156, 160 164, 159 172" />
+                <path class="palm-crease" d="M 55 144 Q 78 138 102 140 Q 128 139 148 145" />
+                <path class="palm-crease" d="M 68 182 Q 98 196 130 182" />
+
+                <rect class="wrist-band wrist-band-right" x="66" y="218" width="76" height="14" rx="7" />
+                <circle cx="104" cy="225" r="3" fill="#ffd32a" />
               </g>
             </svg>
           </div>
@@ -382,7 +477,7 @@
     <div id="start-screen" class="start-screen">
         <div class="start-box">
           <div class="start-mascot-header">
-            <img class="start-mascot-img mascot-bounce" src="assets/robot_happy.png" alt="Roby saludando alegremente" />
+            <img class="start-mascot-img mascot-bounce" src="assets/robot_happy.webp" alt="Roby saludando alegremente" />
             <div class="start-mascot-dialogue">
               <div class="dialogue-name-row">
                 <p class="dialogue-name">¡Hola, supermecanógrafo/a!</p>
@@ -406,17 +501,8 @@
             </div>
           </div>
 
-          <!-- Select oculto sincronizado para compatibilidad -->
-          <select id="start-difficulty-select" class="difficulty-select hidden" aria-hidden="true">
-            <option value="1-indices">1 - 🎯 Los Índices en Casa (F y J)</option>
-            <option value="2-filaguia">2 - 🏠 La Fila Guía Básica (A S D F / J K L Ñ)</option>
-            <option value="3-vocales-ei">3 - ✨ Vocales E/I y Primeras Palabras</option>
-            <option value="4-expansion">4 - 🍎 Vocales O/U y Letras (C, M, P, T)</option>
-            <option value="5-frases">5 - 🌟 Frases Cortas y Barra Espaciadora</option>
-            <option value="6-cuentos">6 - 🏰 El Reino de los Cuentos y Aventuras</option>
-            <option value="7-chistes">7 - 😂 Club de Chistes y Trabalenguas</option>
-            <option value="8-galaxia">8 - 🐉 Desafío Galáctico del Dragón Robot</option>
-          </select>
+          <!-- Select oculto sincronizado para compatibilidad (poblado desde KIDS_LEVELS) -->
+          <select id="start-difficulty-select" class="difficulty-select hidden" aria-hidden="true"></select>
 
           <div id="start-difficulty-description" class="difficulty-description"></div>
 
@@ -424,8 +510,8 @@
             <div class="start-keyboard-wrap">
               <label for="start-keyboard-select">Teclado en pantalla</label>
               <select id="start-keyboard-select" class="difficulty-select">
-                <option value="infantil">Infantil (Solo letras)</option>
-                <option value="completo" selected>Completo (Todo)</option>
+                <option value="infantil" selected>Infantil (Solo letras)</option>
+                <option value="completo">Completo (Todo)</option>
               </select>
             </div>
             <button id="reset-progress-btn" class="reset-progress-link" type="button" title="Reiniciar todas las estrellas y volver a empezar">🔄 Reiniciar Progreso</button>
@@ -468,24 +554,8 @@
           </div>
 
           <div class="settings-group">
-            <label class="settings-row">
-              <span>Animación de fondo</span>
-              <button id="animation-toggle" class="option-btn">ON</button>
-            </label>
-          </div>
-
-          <div class="settings-group">
             <label for="difficulty-select">Mundo / Nivel</label>
-            <select id="difficulty-select" class="difficulty-select">
-              <option value="1-indices">1 - 🎯 Los Índices en Casa (F y J)</option>
-              <option value="2-filaguia">2 - 🏠 La Fila Guía Básica (A S D F / J K L Ñ)</option>
-              <option value="3-vocales-ei">3 - ✨ Vocales E/I y Primeras Palabras</option>
-              <option value="4-expansion">4 - 🍎 Vocales O/U y Letras (C, M, P, T)</option>
-              <option value="5-frases">5 - 🌟 Frases Cortas y Barra Espaciadora</option>
-              <option value="6-cuentos">6 - 🏰 El Reino de los Cuentos y Aventuras</option>
-              <option value="7-chistes">7 - 😂 Club de Chistes y Trabalenguas</option>
-              <option value="8-galaxia">8 - 🐉 Desafío Galáctico del Dragón Robot</option>
-            </select>
+            <select id="difficulty-select" class="difficulty-select"></select>
 
             <div id="difficulty-description" class="difficulty-description"></div>
           </div>
@@ -502,8 +572,8 @@
           <div class="settings-group">
             <label for="keyboard-select">Tipo de Teclado</label>
             <select id="keyboard-select" class="difficulty-select">
-              <option value="infantil">Infantil (Solo letras)</option>
-              <option value="completo" selected>Completo (Todo)</option>
+              <option value="infantil" selected>Infantil (Solo letras)</option>
+              <option value="completo">Completo (Todo)</option>
             </select>
           </div>
         </div>
@@ -513,8 +583,8 @@
       <div id="level-complete" class="level-complete hidden" aria-live="polite">
         <div class="level-complete-box">
           <div class="celebrate-avatar-wrap">
-            <img id="level-complete-avatar" class="celebrate-avatar mascot-bounce" src="assets/robot_victory.png" alt="Roby celebrando" />
-            <img id="trophy-badge" class="celebrate-trophy mascot-bounce" src="assets/kids_gold_trophy.png" alt="Trofeo de oro de super campeón" />
+            <img id="level-complete-avatar" class="celebrate-avatar mascot-bounce" src="assets/robot_victory.webp" alt="Roby celebrando" />
+            <img id="trophy-badge" class="celebrate-trophy mascot-bounce" src="assets/kids_gold_trophy.webp" alt="Trofeo de oro de super campeón" />
           </div>
           <div class="stars-rating" id="stars-rating">
             <span class="star filled">⭐</span>
@@ -541,7 +611,6 @@
 
   <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
 
-  <script src="words.js"></script>
-  <script src="main.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
