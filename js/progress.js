@@ -118,6 +118,7 @@ export function renderLevelsMap({
   totalStarsCount,
   currentDifficulty,
   onSelectLevel,
+  onActivateLevel,
   onLockedClick
 }) {
   if (!levelsMapGrid) return;
@@ -139,13 +140,22 @@ export function renderLevelsMap({
     const earnedStars = progress.stars[lvlNum] || 0;
     const isSelected = currentDifficulty === lvlKey;
 
+    let statusBadge = "🔒";
+    if (isUnlocked) {
+      statusBadge = earnedStars > 0 ? "✅" : "▶️";
+    }
+
     const card = document.createElement("div");
-    card.className = `level-map-card${isSelected ? " is-selected" : ""}${!isUnlocked ? " is-locked" : ""}`;
+    card.className =
+      `level-map-card` +
+      `${isSelected ? " is-selected" : ""}` +
+      `${!isUnlocked ? " is-locked" : ""}` +
+      `${isUnlocked && earnedStars > 0 ? " is-completed" : ""}`;
     card.setAttribute("role", "button");
     card.setAttribute("tabindex", isUnlocked ? "0" : "-1");
     card.setAttribute(
       "aria-label",
-      `Nivel ${lvlNum}: ${cardTitle}. ${isUnlocked ? `${earnedStars} estrellas` : "Bloqueado"}`
+      `Nivel ${lvlNum}: ${cardTitle}. ${isUnlocked ? `Desbloqueado, ${earnedStars} estrellas` : "Bloqueado"}`
     );
     if (!isUnlocked) card.setAttribute("aria-disabled", "true");
 
@@ -157,20 +167,42 @@ export function renderLevelsMap({
     card.innerHTML =
       `<div class="card-top-row">` +
         `<span>Nivel ${lvlNum}</span>` +
-        `<span class="card-lock-icon">${isUnlocked ? "🔓" : "🔒"}</span>` +
+        `<span class="card-lock-icon" aria-hidden="true">${statusBadge}</span>` +
       `</div>` +
       `<div class="card-icon">${cardIcon}</div>` +
       `<div class="card-title" title="${cardTitle}">${cardTitle}</div>` +
       `<div class="card-stars-row">${starsHtml}</div>`;
+
+    const selectThisCard = () => {
+      document.querySelectorAll(".level-map-card").forEach((c) => c.classList.remove("is-selected"));
+      card.classList.add("is-selected");
+      if (onSelectLevel) onSelectLevel(lvlKey, lvlConfig?.levelNumber || lvlNum, lvlConfig);
+    };
 
     card.addEventListener("click", () => {
       if (!isUnlocked) {
         if (onLockedClick) onLockedClick(lvlNum);
         return;
       }
-      document.querySelectorAll(".level-map-card").forEach((c) => c.classList.remove("is-selected"));
-      card.classList.add("is-selected");
-      if (onSelectLevel) onSelectLevel(lvlKey, lvlConfig?.levelNumber || lvlNum, lvlConfig);
+      selectThisCard();
+    });
+
+    card.addEventListener("dblclick", () => {
+      if (!isUnlocked) return;
+      selectThisCard();
+      if (onActivateLevel) onActivateLevel(lvlKey, lvlConfig?.levelNumber || lvlNum, lvlConfig);
+    });
+
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (!isUnlocked) {
+          if (onLockedClick) onLockedClick(lvlNum);
+          return;
+        }
+        selectThisCard();
+        if (onActivateLevel) onActivateLevel(lvlKey, lvlConfig?.levelNumber || lvlNum, lvlConfig);
+      }
     });
 
     levelsMapGrid.appendChild(card);

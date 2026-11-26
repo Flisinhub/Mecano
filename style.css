@@ -1640,9 +1640,43 @@ body {
   min-height: 40px;
 }
 
-.start-game-btn {
-  width: 100%;
+.start-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-top: 9px;
+}
+
+.resume-game-btn {
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  border: 3px solid var(--sky-shadow);
+  border-radius: 18px;
+  background: #e0f2fe;
+  color: #1e40af;
+  font-size: 1rem;
+  font-weight: 800;
+  font-family: var(--font-main);
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--sky-shadow);
+  transition: transform 0.14s, box-shadow 0.14s, background 0.14s;
+}
+
+.resume-game-btn:hover {
+  background: #bae6fd;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--sky-shadow);
+}
+
+.resume-game-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--sky-shadow);
+}
+
+.start-game-btn {
+  flex: 1 1 auto;
+  width: 100%;
+  margin-top: 0;
   padding: 10px 18px;
   border: 3px solid var(--color-green-shadow);
   border-radius: 18px;

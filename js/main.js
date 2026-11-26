@@ -72,6 +72,7 @@ const state = {
   pendingAccent: null,
   soundEnabled: true,
   difficulty: "1-indices",
+  activePlayingDifficulty: "1-indices",
   keyboardType: "infantil",
   problemKeyTracker: {},
   activeReinforcedChar: null,
@@ -153,6 +154,7 @@ const dom = {
   resetProgressBtn: document.getElementById("reset-progress-btn"),
   startDifficultySelect: document.getElementById("start-difficulty-select"),
   startKeyboardSelect: document.getElementById("start-keyboard-select"),
+  resumeGameBtn: document.getElementById("resume-game-btn"),
   startGameBtn: document.getElementById("start-game-btn"),
   startDifficultyDescription: document.getElementById("start-difficulty-description")
 };
@@ -277,7 +279,41 @@ function updateDifficultyDescriptions() {
   }
 }
 
+function syncMapActionButtons() {
+  const selectedLvl = KIDS_LEVELS[state.difficulty]?.levelNumber || state.level || 1;
+  if (dom.resumeGameBtn) {
+    dom.resumeGameBtn.classList.toggle("hidden", !state.gameStarted);
+  }
+  if (dom.startGameBtn) {
+    dom.startGameBtn.textContent = state.gameStarted
+      ? `¡Jugar Nivel ${selectedLvl}! 🎮`
+      : "¡Empezar Aventura! 🎮";
+  }
+}
+
+function resumeCurrentGame() {
+  if (!state.gameStarted) return;
+  playSound(sounds.click);
+
+  state.difficulty = state.activePlayingDifficulty || state.difficulty;
+  state.level = KIDS_LEVELS[state.difficulty]?.levelNumber || state.level;
+  if (dom.startDifficultySelect) dom.startDifficultySelect.value = state.difficulty;
+  if (dom.difficultySelect) dom.difficultySelect.value = state.difficulty;
+
+  updateDifficultyDescriptions();
+  updateKeyboardVisibility(state.difficulty, state.keyboardType);
+  updateStats();
+  updateLessonInfo(state.difficulty, false);
+  updateFingerGuide(state.currentWord[state.currentIndex], state.pendingAccent);
+  restoreHighlight();
+
+  dom.startScreen?.classList.add("hidden");
+  state.isPaused = false;
+  resetIdleTimer(true);
+}
+
 function refreshMap() {
+  syncMapActionButtons();
   renderLevelsMap({
     levelsMapGrid: dom.levelsMapGrid,
     totalStarsCount: dom.totalStarsCount,
@@ -289,6 +325,7 @@ function refreshMap() {
       if (dom.startDifficultySelect) dom.startDifficultySelect.value = lvlKey;
       if (dom.difficultySelect) dom.difficultySelect.value = lvlKey;
 
+      syncMapActionButtons();
       updateKeyboardVisibility(state.difficulty, state.keyboardType);
       updateStats();
       updateDifficultyDescriptions();
@@ -296,6 +333,9 @@ function refreshMap() {
       if (lesson) {
         setMascotMood("reading", lesson.speech, false);
       }
+    },
+    onActivateLevel: () => {
+      startGame();
     },
     onLockedClick: (lvlNum) => {
       playSound(sounds.error);
@@ -668,6 +708,7 @@ function hideLevelCompleteAndNext() {
   } else {
     state.level = KIDS_LEVELS[state.difficulty]?.levelNumber || state.level;
   }
+  state.activePlayingDifficulty = state.difficulty;
 
   if (dom.difficultySelect) dom.difficultySelect.value = state.difficulty;
   if (dom.startDifficultySelect) dom.startDifficultySelect.value = state.difficulty;
@@ -685,6 +726,7 @@ function hideLevelCompleteAndNext() {
 
 function applyDifficulty() {
   state.difficulty = dom.difficultySelect.value;
+  state.activePlayingDifficulty = state.difficulty;
   if (dom.startDifficultySelect) dom.startDifficultySelect.value = state.difficulty;
   state.level = KIDS_LEVELS[state.difficulty]?.levelNumber || 1;
 
@@ -713,6 +755,7 @@ function startGame() {
   playSound(sounds.click);
 
   state.difficulty = dom.startDifficultySelect.value;
+  state.activePlayingDifficulty = state.difficulty;
   state.keyboardType = dom.startKeyboardSelect.value;
   if (dom.difficultySelect) dom.difficultySelect.value = state.difficulty;
   if (dom.keyboardSelect) dom.keyboardSelect.value = state.keyboardType;
@@ -739,6 +782,7 @@ function resetAllProgress() {
 
   resetStoredProgress();
   state.difficulty = "1-indices";
+  state.activePlayingDifficulty = "1-indices";
   state.level = 1;
   if (dom.startDifficultySelect) dom.startDifficultySelect.value = "1-indices";
   if (dom.difficultySelect) dom.difficultySelect.value = "1-indices";
@@ -764,10 +808,27 @@ function bindEvents() {
     playSound(sounds.click);
     state.isPaused = true;
     clearIdleTimer();
+    if (state.gameStarted) {
+      state.activePlayingDifficulty = state.difficulty;
+    }
     dom.startScreen?.classList.remove("hidden");
     refreshMap();
     updateRobyBeltUI({ mascotBeltTag: dom.mascotBeltTag, startRobyRank: dom.startRobyRank });
     setMascotMood("happy", "¡Aquí tienes el mapa de aventuras! Elige un mundo para explorar.", true);
+  });
+
+  dom.resumeGameBtn?.addEventListener("click", resumeCurrentGame);
+
+  dom.startScreen?.addEventListener("click", (e) => {
+    if (e.target === dom.startScreen && state.gameStarted) {
+      resumeCurrentGame();
+    }
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && state.gameStarted && !dom.startScreen?.classList.contains("hidden")) {
+      resumeCurrentGame();
+    }
   });
 
   dom.resetProgressBtn?.addEventListener("click", resetAllProgress);
@@ -843,6 +904,7 @@ function bindEvents() {
   });
 
   dom.difficultySelect?.addEventListener("change", applyDifficulty);
+  // Asegura cerrar el Mapa con Escape o volver con Seguir jugando si está pausado
   dom.startDifficultySelect?.addEventListener("change", () => {
     state.difficulty = dom.startDifficultySelect.value;
     if (dom.difficultySelect) dom.difficultySelect.value = state.difficulty;
