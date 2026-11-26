@@ -611,6 +611,17 @@
 
   <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
 
-  <script type="module" src="js/main.js"></script>
+  <script>
+    (function () {
+      var script = document.createElement("script");
+      if (window.location.protocol === "file:") {
+        script.src = "js/app.bundle.js";
+      } else {
+        script.type = "module";
+        script.src = "js/main.js";
+      }
+      document.body.appendChild(script);
+    })();
+  </script>
 </body>
 </html>
