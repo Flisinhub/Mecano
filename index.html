@@ -114,84 +114,48 @@
         </div>
       </div>
 
-            <!-- Guía interactiva: Manitas SVG ilustradas a los lados del teclado -->
+        <!-- Guía interactiva: Manos reales con sensores calibrados en las yemas -->
       <section class="finger-guide-bar" id="finger-guide-bar" aria-label="Guía interactiva de manitas y teclado">
         <div class="hand-card" id="hand-card-left">
           <div class="hand-card-title">Mano Izquierda</div>
           <div class="hand-illustration">
-            <svg viewBox="0 0 220 240" class="cartoon-hand" id="hand-svg-left" aria-hidden="true">
-              <defs>
-                <linearGradient id="cartoon-skin-left" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#fff4e8" />
-                  <stop offset="55%" stop-color="#ffd5b0" />
-                  <stop offset="100%" stop-color="#f5b482" />
-                </linearGradient>
-                <linearGradient id="palm-blend-left" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#ffd8b5" />
-                  <stop offset="65%" stop-color="#ffcfa6" />
-                  <stop offset="100%" stop-color="#f2ae7c" />
-                </linearGradient>
-              </defs>
-
-              <ellipse cx="106" cy="230" rx="52" ry="6" fill="#000" opacity="0.22" />
+            <svg viewBox="0 0 670 850" class="realistic-hand-svg cartoon-hand" id="hand-svg-left" aria-hidden="true">
+              <image href="assets/hand_left_realistic.webp" x="0" y="0" width="670" height="850" />
 
               <!-- Meñique lp (Rosa) -->
-              <g class="finger-unit" id="fg-lp" data-finger="lp" transform="rotate(-6 48 148)">
-                <rect class="finger-halo" x="33" y="64" width="30" height="72" rx="15" />
-                <path class="finger-body" d="M 36 154 L 36 80 C 36 64, 59 64, 59 80 L 59 154 Z" />
-                <path class="finger-joint" d="M 41 106 Q 47.5 109 54 106" />
-                <rect class="finger-tip-pad tip-lp" x="39.5" y="70" width="16" height="19" rx="8" />
-                <ellipse class="finger-tip-shine" cx="44.5" cy="76" rx="2.5" ry="4" />
+              <g class="finger-unit" id="fg-lp" data-finger="lp" transform="translate(54, 264)">
+                <circle class="finger-pulse-ring tip-lp" cx="0" cy="0" r="26" />
+                <circle class="finger-tip-pad tip-lp" cx="0" cy="0" r="24" />
+                <ellipse class="finger-tip-shine" cx="-7" cy="-7" rx="8" ry="5" />
               </g>
 
               <!-- Anular lr (Naranja) -->
-              <g class="finger-unit" id="fg-lr" data-finger="lr" transform="rotate(-2 76 142)">
-                <rect class="finger-halo" x="60" y="38" width="32" height="92" rx="16" />
-                <path class="finger-body" d="M 63 150 L 63 54 C 63 36, 89 36, 89 54 L 89 150 Z" />
-                <path class="finger-joint" d="M 69 86 Q 76 89 83 86" />
-                <rect class="finger-tip-pad tip-lr" x="67" y="42" width="18" height="21" rx="9" />
-                <ellipse class="finger-tip-shine" cx="72.5" cy="49" rx="2.8" ry="4.5" />
+              <g class="finger-unit" id="fg-lr" data-finger="lr" transform="translate(182, 104)">
+                <circle class="finger-pulse-ring tip-lr" cx="0" cy="0" r="28" />
+                <circle class="finger-tip-pad tip-lr" cx="0" cy="0" r="26" />
+                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="5.5" />
               </g>
 
               <!-- Corazón lm (Amarillo) -->
-              <g class="finger-unit" id="fg-lm" data-finger="lm">
-                <rect class="finger-halo" x="92" y="18" width="34" height="108" rx="17" />
-                <path class="finger-body" d="M 95 148 L 95 36 C 95 17, 123 17, 123 36 L 123 148 Z" />
-                <path class="finger-joint" d="M 101 72 Q 109 75 117 72" />
-                <rect class="finger-tip-pad tip-lm" x="99.5" y="23" width="19" height="22" rx="9.5" />
-                <ellipse class="finger-tip-shine" cx="105.5" cy="30" rx="3" ry="4.8" />
+              <g class="finger-unit" id="fg-lm" data-finger="lm" transform="translate(310, 54)">
+                <circle class="finger-pulse-ring tip-lm" cx="0" cy="0" r="30" />
+                <circle class="finger-tip-pad tip-lm" cx="0" cy="0" r="28" />
+                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="6" />
               </g>
 
               <!-- Índice li (Verde) -->
-              <g class="finger-unit" id="fg-li" data-finger="li" transform="rotate(3 141 144)">
-                <rect class="finger-halo" x="124" y="39" width="34" height="92" rx="17" />
-                <path class="finger-body" d="M 127 152 L 127 56 C 127 37, 155 37, 155 56 L 155 152 Z" />
-                <path class="finger-joint" d="M 133 88 Q 141 91 149 88" />
-                <rect class="finger-tip-pad tip-li" x="131.5" y="44" width="19" height="21" rx="9.5" />
-                <ellipse class="finger-tip-shine" cx="137.5" cy="50.5" rx="3" ry="4.5" />
+              <g class="finger-unit" id="fg-li" data-finger="li" transform="translate(458, 112)">
+                <circle class="finger-pulse-ring tip-li" cx="0" cy="0" r="28" />
+                <circle class="finger-tip-pad tip-li" cx="0" cy="0" r="26" />
+                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="5.5" />
               </g>
 
-              <!-- Pulgar thumb-left (Azul) -->
-              <g class="finger-unit" id="fg-thumb-l" data-finger="thumb">
-                <path class="finger-halo" d="M 142 186 C 160 166, 178 140, 192 128 C 204 122, 214 134, 206 149 C 194 170, 174 196, 148 208 Z" />
-                <path class="finger-body" d="M 136 184 C 154 166, 175 142, 187 131 C 197 122, 212 133, 203 149 C 192 169, 170 197, 140 212 Z" />
-                <path class="finger-joint" d="M 173 158 Q 180 161 186 167" />
-                <g transform="translate(194, 140) rotate(34)">
-                  <rect class="finger-tip-pad tip-thumb" x="-8" y="-10" width="16" height="19" rx="8" />
-                  <ellipse class="finger-tip-shine" cx="-2.5" cy="-4" rx="2.5" ry="4" />
-                </g>
+              <!-- Pulgar izquierdo (Azul) -->
+              <g class="finger-unit" id="fg-thumb-l" data-finger="thumb" transform="translate(622, 416)">
+                <circle class="finger-pulse-ring tip-thumb" cx="0" cy="0" r="28" />
+                <circle class="finger-tip-pad tip-thumb" cx="0" cy="0" r="26" />
+                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="5.5" />
               </g>
-
-              <!-- Palma y muñeca integrada -->
-              <path class="hand-palm" d="M 38 142 C 38 124, 156 122, 160 148 C 163 172, 155 198, 140 218 L 138 232 C 120 236, 92 236, 72 232 L 70 216 C 48 196, 38 168, 38 142 Z" />
-              <path class="hand-palm-outline" d="M 39 144 C 38 170, 48 196, 70 216 L 72 231 M 138 231 L 140 218 C 148 208, 155 195, 158 180" />
-              <path class="hand-palm-outline" d="M 159 148 C 160 156, 160 164, 159 172" />
-              <path class="palm-crease" d="M 55 144 Q 78 138 102 140 Q 128 139 148 145" />
-              <path class="palm-crease" d="M 68 182 Q 98 196 130 182" />
-
-              <!-- Brazalete de muñeca -->
-              <rect class="wrist-band wrist-band-left" x="66" y="218" width="76" height="14" rx="7" />
-              <circle cx="104" cy="225" r="3" fill="#ffd32a" />
             </svg>
           </div>
         </div>
@@ -402,70 +366,46 @@
           </div>
         </div>
 
-        <!-- Mano Derecha SVG (Reflejo simétrico exacto) -->
+        <!-- Mano Derecha real con sensores calibrados en las yemas -->
         <div class="hand-card" id="hand-card-right">
           <div class="hand-card-title">Mano Derecha</div>
           <div class="hand-illustration">
-            <svg viewBox="0 0 220 240" class="cartoon-hand" id="hand-svg-right" aria-hidden="true">
-              <g transform="translate(220, 0) scale(-1, 1)">
-                <ellipse cx="106" cy="230" rx="52" ry="6" fill="#000" opacity="0.22" />
+            <svg viewBox="0 0 670 850" class="realistic-hand-svg cartoon-hand" id="hand-svg-right" aria-hidden="true">
+              <image href="assets/hand_right_realistic.webp" x="0" y="0" width="670" height="850" />
 
-                <!-- Meñique rp (Lila) -->
-                <g class="finger-unit" id="fg-rp" data-finger="rp" transform="rotate(-6 48 148)">
-                  <rect class="finger-halo" x="33" y="64" width="30" height="72" rx="15" />
-                  <path class="finger-body" d="M 36 154 L 36 80 C 36 64, 59 64, 59 80 L 59 154 Z" />
-                  <path class="finger-joint" d="M 41 106 Q 47.5 109 54 106" />
-                  <rect class="finger-tip-pad tip-rp" x="39.5" y="70" width="16" height="19" rx="8" />
-                  <ellipse class="finger-tip-shine" cx="44.5" cy="76" rx="2.5" ry="4" />
-                </g>
+              <!-- Pulgar derecho (Azul) -->
+              <g class="finger-unit" id="fg-thumb-r" data-finger="thumb" transform="translate(52, 420)">
+                <circle class="finger-pulse-ring tip-thumb" cx="0" cy="0" r="28" />
+                <circle class="finger-tip-pad tip-thumb" cx="0" cy="0" r="26" />
+                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="5.5" />
+              </g>
 
-                <!-- Anular rr (Naranja) -->
-                <g class="finger-unit" id="fg-rr" data-finger="rr" transform="rotate(-2 76 142)">
-                  <rect class="finger-halo" x="60" y="38" width="32" height="92" rx="16" />
-                  <path class="finger-body" d="M 63 150 L 63 54 C 63 36, 89 36, 89 54 L 89 150 Z" />
-                  <path class="finger-joint" d="M 69 86 Q 76 89 83 86" />
-                  <rect class="finger-tip-pad tip-rr" x="67" y="42" width="18" height="21" rx="9" />
-                  <ellipse class="finger-tip-shine" cx="72.5" cy="49" rx="2.8" ry="4.5" />
-                </g>
+              <!-- Índice ri (Celeste) -->
+              <g class="finger-unit" id="fg-ri" data-finger="ri" transform="translate(208, 116)">
+                <circle class="finger-pulse-ring tip-ri" cx="0" cy="0" r="28" />
+                <circle class="finger-tip-pad tip-ri" cx="0" cy="0" r="26" />
+                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="5.5" />
+              </g>
 
-                <!-- Corazón rm (Amarillo) -->
-                <g class="finger-unit" id="fg-rm" data-finger="rm">
-                  <rect class="finger-halo" x="92" y="18" width="34" height="108" rx="17" />
-                  <path class="finger-body" d="M 95 148 L 95 36 C 95 17, 123 17, 123 36 L 123 148 Z" />
-                  <path class="finger-joint" d="M 101 72 Q 109 75 117 72" />
-                  <rect class="finger-tip-pad tip-rm" x="99.5" y="23" width="19" height="22" rx="9.5" />
-                  <ellipse class="finger-tip-shine" cx="105.5" cy="30" rx="3" ry="4.8" />
-                </g>
+              <!-- Corazón rm (Amarillo) -->
+              <g class="finger-unit" id="fg-rm" data-finger="rm" transform="translate(360, 54)">
+                <circle class="finger-pulse-ring tip-rm" cx="0" cy="0" r="30" />
+                <circle class="finger-tip-pad tip-rm" cx="0" cy="0" r="28" />
+                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="6" />
+              </g>
 
-                <!-- Índice ri (Celeste) -->
-                <g class="finger-unit" id="fg-ri" data-finger="ri" transform="rotate(3 141 144)">
-                  <rect class="finger-halo" x="124" y="39" width="34" height="92" rx="17" />
-                  <path class="finger-body" d="M 127 152 L 127 56 C 127 37, 155 37, 155 56 L 155 152 Z" />
-                  <path class="finger-joint" d="M 133 88 Q 141 91 149 88" />
-                  <rect class="finger-tip-pad tip-ri" x="131.5" y="44" width="19" height="21" rx="9.5" />
-                  <ellipse class="finger-tip-shine" cx="137.5" cy="50.5" rx="3" ry="4.5" />
-                </g>
+              <!-- Anular rr (Naranja) -->
+              <g class="finger-unit" id="fg-rr" data-finger="rr" transform="translate(480, 108)">
+                <circle class="finger-pulse-ring tip-rr" cx="0" cy="0" r="28" />
+                <circle class="finger-tip-pad tip-rr" cx="0" cy="0" r="26" />
+                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="5.5" />
+              </g>
 
-                <!-- Pulgar thumb-right (Azul) -->
-                <g class="finger-unit" id="fg-thumb-r" data-finger="thumb">
-                  <path class="finger-halo" d="M 142 186 C 160 166, 178 140, 192 128 C 204 122, 214 134, 206 149 C 194 170, 174 196, 148 208 Z" />
-                  <path class="finger-body" d="M 136 184 C 154 166, 175 142, 187 131 C 197 122, 212 133, 203 149 C 192 169, 170 197, 140 212 Z" />
-                  <path class="finger-joint" d="M 173 158 Q 180 161 186 167" />
-                  <g transform="translate(194, 140) rotate(34)">
-                    <rect class="finger-tip-pad tip-thumb" x="-8" y="-10" width="16" height="19" rx="8" />
-                    <ellipse class="finger-tip-shine" cx="-2.5" cy="-4" rx="2.5" ry="4" />
-                  </g>
-                </g>
-
-                <!-- Palma y muñeca integrada -->
-                <path class="hand-palm" d="M 38 142 C 38 124, 156 122, 160 148 C 163 172, 155 198, 140 218 L 138 232 C 120 236, 92 236, 72 232 L 70 216 C 48 196, 38 168, 38 142 Z" />
-                <path class="hand-palm-outline" d="M 39 144 C 38 170, 48 196, 70 216 L 72 231 M 138 231 L 140 218 C 148 208, 155 195, 158 180" />
-                <path class="hand-palm-outline" d="M 159 148 C 160 156, 160 164, 159 172" />
-                <path class="palm-crease" d="M 55 144 Q 78 138 102 140 Q 128 139 148 145" />
-                <path class="palm-crease" d="M 68 182 Q 98 196 130 182" />
-
-                <rect class="wrist-band wrist-band-right" x="66" y="218" width="76" height="14" rx="7" />
-                <circle cx="104" cy="225" r="3" fill="#ffd32a" />
+              <!-- Meñique rp (Lila) -->
+              <g class="finger-unit" id="fg-rp" data-finger="rp" transform="translate(612, 264)">
+                <circle class="finger-pulse-ring tip-rp" cx="0" cy="0" r="26" />
+                <circle class="finger-tip-pad tip-rp" cx="0" cy="0" r="24" />
+                <ellipse class="finger-tip-shine" cx="-7" cy="-7" rx="8" ry="5" />
               </g>
             </svg>
           </div>

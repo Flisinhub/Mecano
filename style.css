@@ -821,92 +821,56 @@ body {
   min-height: 0;
 }
 
+.realistic-hand-svg,
 .cartoon-hand {
   width: 100%;
-  max-width: clamp(102px, 10vw, 145px);
-  max-height: clamp(148px, 23vh, 215px);
+  max-width: clamp(106px, 10.5vw, 152px);
+  max-height: clamp(150px, 24vh, 218px);
   height: auto;
-  filter: drop-shadow(0 6px 10px rgba(35, 41, 70, 0.15));
+  filter: drop-shadow(0 6px 12px rgba(35, 41, 70, 0.2));
   overflow: visible;
   transition: transform 0.25s ease;
 }
 
 .finger-unit {
   cursor: pointer;
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.24s ease;
-}
-
-.finger-body {
-  fill: url(#cartoon-skin-left);
-  stroke: #d48b60;
-  stroke-width: 2.6;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  transition: fill 0.22s ease, stroke 0.22s ease;
-}
-
-.hand-palm {
-  fill: url(#palm-blend-left);
-}
-
-.hand-palm-outline {
-  fill: none;
-  stroke: #d48b60;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-}
-
-.palm-crease {
-  fill: none;
-  stroke: #d48b60;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  opacity: 0.35;
-}
-
-.finger-joint {
-  fill: none;
-  stroke: #d48b60;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  opacity: 0.45;
 }
 
 .finger-tip-pad {
-  fill: var(--finger-color);
-  fill-opacity: 0.8;
-  stroke: rgba(255, 255, 255, 0.9);
-  stroke-width: 1.6;
-  transition: all 0.22s ease;
+  fill-opacity: 0.45;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 2.5;
+  transition: all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  filter: drop-shadow(0 2px 5px rgba(35, 41, 70, 0.28));
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .finger-tip-shine {
   fill: #ffffff;
-  opacity: 0.8;
+  opacity: 0.72;
   pointer-events: none;
 }
 
-.finger-halo {
-  fill: var(--finger-color);
+.finger-pulse-ring {
+  fill: none;
+  stroke-width: 2.5;
   opacity: 0;
-  filter: blur(7px);
+  transform-box: fill-box;
+  transform-origin: center;
   pointer-events: none;
-  transition: opacity 0.22s ease;
 }
 
-.wrist-band-left {
-  fill: #3b82f6;
-  stroke: #1d4ed8;
-  stroke-width: 2;
-}
-
-.wrist-band-right {
-  fill: #06b6d4;
-  stroke: #0e7490;
-  stroke-width: 2;
-}
+/* Colores de yemas según dedo */
+.tip-lp { fill: #ff6b81; stroke: #ff6b81; }
+.tip-lr { fill: #ff9f43; stroke: #ff9f43; }
+.tip-lm { fill: #ffd32a; stroke: #f59e0b; }
+.tip-li { fill: #2ed573; stroke: #2ed573; }
+.tip-thumb { fill: #54a0ff; stroke: #54a0ff; }
+.tip-ri { fill: #00d2d3; stroke: #00d2d3; }
+.tip-rm { fill: #ffd32a; stroke: #f59e0b; }
+.tip-rr { fill: #ff9f43; stroke: #ff9f43; }
+.tip-rp { fill: #a29bfe; stroke: #a29bfe; }
 
 .hand-card.is-active-hand {
   opacity: 1;
@@ -932,39 +896,41 @@ body {
   filter: saturate(0.75);
 }
 
-.finger-unit.is-active-finger {
-  transform: translateY(-8px) scale(1.04);
-  filter: drop-shadow(0 0 8px var(--finger-color));
-}
-
-.finger-unit[data-finger="thumb"].is-active-finger {
-  transform: translate(5px, -6px) scale(1.05);
-}
-
-.finger-unit.is-active-finger .finger-body {
-  fill: color-mix(in srgb, var(--finger-color) 32%, #ffe2c8);
-  stroke: var(--finger-color);
-  stroke-width: 3.2;
-}
-
+/* Iluminación nítida exclusivamente en la yema del dedo activo */
 .finger-unit.is-active-finger .finger-tip-pad {
-  fill-opacity: 1;
+  fill-opacity: 0.98;
   stroke: #ffffff;
-  stroke-width: 2.4;
+  stroke-width: 4;
+  animation: activeFingerPadPulse 1.1s ease-in-out infinite alternate;
 }
 
 .finger-unit.is-active-finger .finger-tip-shine {
-  opacity: 0.98;
+  opacity: 0.96;
 }
 
-.finger-unit.is-active-finger .finger-halo {
-  opacity: 0.72;
-  animation: fingerHaloPulse 1s ease-in-out infinite alternate;
+.finger-unit.is-active-finger .finger-pulse-ring {
+  opacity: 0.95;
+  animation: activeFingerRadarWave 1.4s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
-@keyframes fingerHaloPulse {
-  0% { opacity: 0.45; transform: scale(0.95); }
-  100% { opacity: 0.88; transform: scale(1.12); }
+.finger-unit.is-active-finger .tip-lp { filter: drop-shadow(0 0 10px #ff6b81) drop-shadow(0 0 18px rgba(255, 107, 129, 0.9)); }
+.finger-unit.is-active-finger .tip-lr { filter: drop-shadow(0 0 10px #ff9f43) drop-shadow(0 0 18px rgba(255, 159, 67, 0.9)); }
+.finger-unit.is-active-finger .tip-lm { filter: drop-shadow(0 0 10px #f59e0b) drop-shadow(0 0 18px rgba(255, 211, 42, 0.95)); }
+.finger-unit.is-active-finger .tip-li { filter: drop-shadow(0 0 10px #2ed573) drop-shadow(0 0 18px rgba(46, 213, 115, 0.9)); }
+.finger-unit.is-active-finger .tip-thumb { filter: drop-shadow(0 0 10px #54a0ff) drop-shadow(0 0 18px rgba(84, 160, 255, 0.9)); }
+.finger-unit.is-active-finger .tip-ri { filter: drop-shadow(0 0 10px #00d2d3) drop-shadow(0 0 18px rgba(0, 210, 211, 0.9)); }
+.finger-unit.is-active-finger .tip-rm { filter: drop-shadow(0 0 10px #f59e0b) drop-shadow(0 0 18px rgba(255, 211, 42, 0.95)); }
+.finger-unit.is-active-finger .tip-rr { filter: drop-shadow(0 0 10px #ff9f43) drop-shadow(0 0 18px rgba(255, 159, 67, 0.9)); }
+.finger-unit.is-active-finger .tip-rp { filter: drop-shadow(0 0 10px #a29bfe) drop-shadow(0 0 18px rgba(162, 155, 254, 0.9)); }
+
+@keyframes activeFingerPadPulse {
+  0% { transform: scale(1.06); }
+  100% { transform: scale(1.32); }
+}
+
+@keyframes activeFingerRadarWave {
+  0% { r: 22px; opacity: 0.95; stroke-width: 4px; }
+  100% { r: 54px; opacity: 0; stroke-width: 1px; }
 }
 
 /* Cápsula única simplificada sobre el teclado */
