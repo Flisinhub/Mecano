@@ -1012,11 +1012,26 @@ function pickRandomWord() {
 
 function scrollTargetIntoView() {
   const currentTargetChar = document.getElementById("current-target-char");
-  if (currentTargetChar && dom.targetWordEl) {
-    const charTop = currentTargetChar.offsetTop;
-    const containerHeight = dom.targetWordEl.clientHeight;
-    const targetScroll = charTop - containerHeight / 2 + currentTargetChar.clientHeight / 2;
-    dom.targetWordEl.scrollTo({ top: Math.max(0, targetScroll), behavior: "smooth" });
+  const container = dom.targetWordEl;
+  if (!currentTargetChar || !container) return;
+
+  if (state.currentIndex === 0) {
+    container.scrollTop = 0;
+    return;
+  }
+
+  const containerRect = container.getBoundingClientRect();
+  const charRect = currentTargetChar.getBoundingClientRect();
+  const relTop = charRect.top - containerRect.top + container.scrollTop;
+  const relBottom = charRect.bottom - containerRect.top + container.scrollTop;
+  const viewTop = container.scrollTop;
+  const viewHeight = container.clientHeight;
+
+  if (relTop < viewTop + 6) {
+    container.scrollTo({ top: Math.max(0, relTop - 8), behavior: "smooth" });
+  } else if (relBottom > viewTop + viewHeight * 0.72) {
+    const targetScroll = Math.max(0, relTop - viewHeight * 0.28);
+    container.scrollTo({ top: targetScroll, behavior: "smooth" });
   }
 }
 

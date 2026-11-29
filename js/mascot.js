@@ -38,7 +38,7 @@ export const ROBY_PHRASES = {
     ],
     15: [
       "¡15 seguidas! ¡El récord del reino está temblando! 🏰🔥",
-      "¡Increíble! ¡Tienes superpoderes en las manos! 🦸",
+      "¡Increíble! ¡Tienes superpoderes en las manos! ⚡",
       "¡15 aciertos! ¡Te mereces un trofeo galáctico! 🏆"
     ],
     20: [
