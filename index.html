@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="game-container">
+  <div class="game-container" data-world="1">
     <div class="background-fallback"></div>
 
     <div class="overlay">
@@ -20,7 +20,10 @@
         <div class="level-indicator-group">
           <span class="level-star-icon">⭐</span>
           <div class="level-texts">
-            <span class="level-pill-tag">NIVEL <span id="level">1</span></span>
+            <div class="level-top-tags">
+              <span class="level-pill-tag">MUNDO <span id="world-num">1</span> · FASE <span id="stage-num">1</span></span>
+              <span class="stage-new-keys-badge" id="stage-new-keys-badge" aria-label="Teclas nuevas de esta fase"></span>
+            </div>
             <span class="level-title-display" id="level-title-display">Los Índices en Casa (F y J)</span>
           </div>
         </div>
@@ -105,56 +108,110 @@
         <!-- 📝 2. Área de escritura central (Div independiente) -->
         <div class="play-area" id="play-area" aria-label="Área de escritura central">
           <div class="word-panel" id="word-panel">
+            <div class="round-progress-wrap" id="round-progress-wrap">
+              <div class="round-progress-bar" id="round-progress-bar" role="progressbar" aria-label="Progreso de la ronda" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+                <div class="round-progress-track">
+                  <div class="round-progress-fill" id="round-progress-fill"></div>
+                  <div class="round-progress-nodes" id="round-progress-nodes"></div>
+                  <span class="round-progress-runner" id="round-progress-runner" aria-hidden="true">🚀</span>
+                </div>
+                <span class="round-progress-caption" id="round-progress-caption">0 / 10</span>
+              </div>
+              <div class="reinforce-pill hidden" id="reinforce-pill" aria-live="polite"></div>
+            </div>
             <div class="word-visual-badge" id="word-visual-badge" aria-hidden="true">
               <span class="word-visual-icon" id="word-visual-icon">🎯</span>
               <span class="word-visual-label" id="word-visual-label">Preparado</span>
             </div>
             <div id="target-word" class="target-word unified-text"></div>
+            <div id="arcade-stage" class="arcade-stage hidden" aria-live="polite"></div>
           </div>
         </div>
       </div>
 
-        <!-- Guía interactiva: Manos reales con sensores calibrados en las yemas -->
+        <!-- Guía interactiva: Manitas ilustradas SVG con silueta anatómica continua -->
       <section class="finger-guide-bar" id="finger-guide-bar" aria-label="Guía interactiva de manitas y teclado">
         <div class="hand-card" id="hand-card-left">
           <div class="hand-card-title">Mano Izquierda</div>
           <div class="hand-illustration">
-            <svg viewBox="0 0 670 850" class="realistic-hand-svg cartoon-hand" id="hand-svg-left" aria-hidden="true">
-              <image href="assets/hand_left_realistic.webp" x="0" y="0" width="670" height="850" />
+            <svg viewBox="0 0 240 280" class="cartoon-hand" id="hand-svg-left" aria-hidden="true">
+              <defs>
+                <linearGradient id="cartoon-skin-grad" x1="15%" y1="0%" x2="85%" y2="100%">
+                  <stop offset="0%" stop-color="#fff2e4" />
+                  <stop offset="52%" stop-color="#ffd5b2" />
+                  <stop offset="100%" stop-color="#f2ae80" />
+                </linearGradient>
+                <radialGradient id="palm-cushion-grad" cx="52%" cy="56%" r="48%">
+                  <stop offset="0%" stop-color="#ffdfc4" stop-opacity="0.72" />
+                  <stop offset="100%" stop-color="#eab086" stop-opacity="0.16" />
+                </radialGradient>
+              </defs>
 
-              <!-- Meñique lp (Rosa) -->
-              <g class="finger-unit" id="fg-lp" data-finger="lp" transform="translate(54, 264)">
-                <circle class="finger-pulse-ring tip-lp" cx="0" cy="0" r="26" />
-                <circle class="finger-tip-pad tip-lp" cx="0" cy="0" r="24" />
-                <ellipse class="finger-tip-shine" cx="-7" cy="-7" rx="8" ry="5" />
+              <!-- Sombra de apoyo bajo muñeca -->
+              <ellipse cx="114" cy="268" rx="46" ry="6" fill="#1e293b" opacity="0.14" />
+
+              <!-- Silueta anatómica única continua (dedos ahusados, membranas interdigitales y pulgar desde muñeca) -->
+              <path class="hand-silhouette" fill="url(#cartoon-skin-grad)" d="
+                M 74 264
+                C 72 244, 68 226, 56 204
+                C 46 184, 39 162, 36 142
+                L 26 92
+                C 24 76, 44 74, 48 90
+                L 57 132
+                C 59 139, 64 139, 65 130
+                L 68 50
+                C 68 32, 91 32, 92 50
+                L 95 117
+                C 96 124, 102 124, 103 115
+                L 107 29
+                C 108 10, 132 10, 133 29
+                L 137 115
+                C 138 124, 144 124, 145 117
+                L 150 51
+                C 152 33, 174 35, 174 53
+                L 168 148
+                C 167 162, 174 166, 183 156
+                L 204 132
+                C 214 120, 232 131, 223 147
+                C 213 166, 198 192, 176 218
+                C 163 234, 156 248, 152 264
+                Z" />
+
+              <!-- Relieve orgánico suave en palma, pliegues y eminencia tenar -->
+              <ellipse class="hand-palm-cushion" cx="118" cy="186" rx="46" ry="44" fill="url(#palm-cushion-grad)" />
+              <path class="hand-crease" d="M 55 152 Q 82 142 110 144 Q 138 144 160 153" />
+              <path class="hand-crease" d="M 156 176 Q 170 202 152 232" />
+              <path class="hand-crease hand-crease--soft" d="M 32 114 Q 39 116 47 113 M 72 80 Q 81 82 89 80 M 111 66 Q 120 68 129 66 M 153 84 Q 162 86 170 84" />
+
+              <!-- Sensores nítidos exclusivamente en las yemas -->
+              <g class="finger-unit" id="fg-lp" data-finger="lp" transform="translate(36, 90)">
+                <circle class="finger-pulse-ring tip-lp" cx="0" cy="0" r="10" />
+                <circle class="finger-tip-pad tip-lp" cx="0" cy="0" r="8.5" />
+                <ellipse class="finger-tip-shine" cx="-2.5" cy="-2.5" rx="2.6" ry="1.8" />
               </g>
 
-              <!-- Anular lr (Naranja) -->
-              <g class="finger-unit" id="fg-lr" data-finger="lr" transform="translate(182, 104)">
-                <circle class="finger-pulse-ring tip-lr" cx="0" cy="0" r="28" />
-                <circle class="finger-tip-pad tip-lr" cx="0" cy="0" r="26" />
-                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="5.5" />
+              <g class="finger-unit" id="fg-lr" data-finger="lr" transform="translate(80, 48)">
+                <circle class="finger-pulse-ring tip-lr" cx="0" cy="0" r="10.5" />
+                <circle class="finger-tip-pad tip-lr" cx="0" cy="0" r="9.2" />
+                <ellipse class="finger-tip-shine" cx="-2.6" cy="-2.6" rx="2.8" ry="1.9" />
               </g>
 
-              <!-- Corazón lm (Amarillo) -->
-              <g class="finger-unit" id="fg-lm" data-finger="lm" transform="translate(310, 54)">
-                <circle class="finger-pulse-ring tip-lm" cx="0" cy="0" r="30" />
-                <circle class="finger-tip-pad tip-lm" cx="0" cy="0" r="28" />
-                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="6" />
+              <g class="finger-unit" id="fg-lm" data-finger="lm" transform="translate(120, 28)">
+                <circle class="finger-pulse-ring tip-lm" cx="0" cy="0" r="11" />
+                <circle class="finger-tip-pad tip-lm" cx="0" cy="0" r="9.8" />
+                <ellipse class="finger-tip-shine" cx="-2.8" cy="-2.8" rx="3" ry="2" />
               </g>
 
-              <!-- Índice li (Verde) -->
-              <g class="finger-unit" id="fg-li" data-finger="li" transform="translate(458, 112)">
-                <circle class="finger-pulse-ring tip-li" cx="0" cy="0" r="28" />
-                <circle class="finger-tip-pad tip-li" cx="0" cy="0" r="26" />
-                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="5.5" />
+              <g class="finger-unit" id="fg-li" data-finger="li" transform="translate(162, 52)">
+                <circle class="finger-pulse-ring tip-li" cx="0" cy="0" r="10.5" />
+                <circle class="finger-tip-pad tip-li" cx="0" cy="0" r="9.4" />
+                <ellipse class="finger-tip-shine" cx="-2.6" cy="-2.6" rx="2.8" ry="1.9" />
               </g>
 
-              <!-- Pulgar izquierdo (Azul) -->
-              <g class="finger-unit" id="fg-thumb-l" data-finger="thumb" transform="translate(622, 416)">
-                <circle class="finger-pulse-ring tip-thumb" cx="0" cy="0" r="28" />
-                <circle class="finger-tip-pad tip-thumb" cx="0" cy="0" r="26" />
-                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="5.5" />
+              <g class="finger-unit" id="fg-thumb-l" data-finger="thumb" transform="translate(212, 141)">
+                <circle class="finger-pulse-ring tip-thumb" cx="0" cy="0" r="10.5" />
+                <circle class="finger-tip-pad tip-thumb" cx="0" cy="0" r="9" />
+                <ellipse class="finger-tip-shine" cx="-2.5" cy="-2.5" rx="2.7" ry="1.8" />
               </g>
             </svg>
           </div>
@@ -274,7 +331,7 @@
               <div class="key" data-key="i" data-finger="rm"><div class="key-label"><span class="key-label-primary">I</span></div></div>
               <div class="key" data-key="o" data-finger="rr"><div class="key-label"><span class="key-label-primary">O</span></div></div>
               <div class="key" data-key="p" data-finger="rp"><div class="key-label"><span class="key-label-primary">P</span></div></div>
-              <div class="key key-adult-only" data-key="`" data-finger="rp" aria-label="acento grave, circunflejo y corchete abierto">
+              <div class="key key-adult-only key-grave" data-key="`" data-finger="rp" aria-label="acento grave, circunflejo y corchete abierto">
                 <div class="key-label">
                   <span class="key-label-primary">`</span>
                   <span class="key-label-secondary">^</span>
@@ -309,7 +366,7 @@
                   <span class="key-label-tertiary">{</span>
                 </div>
               </div>
-              <div class="key key-adult-only" data-key="ç" data-finger="rp" aria-label="ce cedilla y llave cerrada">
+              <div class="key key-adult-only key-cedilla" data-key="ç" data-finger="rp" aria-label="ce cedilla y llave cerrada">
                 <div class="key-label">
                   <span class="key-label-primary">Ç</span>
                   <span class="key-label-tertiary">}</span>
@@ -366,46 +423,74 @@
           </div>
         </div>
 
-        <!-- Mano Derecha real con sensores calibrados en las yemas -->
+        <!-- Mano Derecha SVG simétrica con silueta anatómica continua -->
         <div class="hand-card" id="hand-card-right">
           <div class="hand-card-title">Mano Derecha</div>
           <div class="hand-illustration">
-            <svg viewBox="0 0 670 850" class="realistic-hand-svg cartoon-hand" id="hand-svg-right" aria-hidden="true">
-              <image href="assets/hand_right_realistic.webp" x="0" y="0" width="670" height="850" />
+            <svg viewBox="0 0 240 280" class="cartoon-hand" id="hand-svg-right" aria-hidden="true">
+              <g transform="translate(240, 0) scale(-1, 1)">
+                <ellipse cx="114" cy="268" rx="46" ry="6" fill="#1e293b" opacity="0.14" />
 
-              <!-- Pulgar derecho (Azul) -->
-              <g class="finger-unit" id="fg-thumb-r" data-finger="thumb" transform="translate(52, 420)">
-                <circle class="finger-pulse-ring tip-thumb" cx="0" cy="0" r="28" />
-                <circle class="finger-tip-pad tip-thumb" cx="0" cy="0" r="26" />
-                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="5.5" />
-              </g>
+                <path class="hand-silhouette" fill="url(#cartoon-skin-grad)" d="
+                  M 74 264
+                  C 72 244, 68 226, 56 204
+                  C 46 184, 39 162, 36 142
+                  L 26 92
+                  C 24 76, 44 74, 48 90
+                  L 57 132
+                  C 59 139, 64 139, 65 130
+                  L 68 50
+                  C 68 32, 91 32, 92 50
+                  L 95 117
+                  C 96 124, 102 124, 103 115
+                  L 107 29
+                  C 108 10, 132 10, 133 29
+                  L 137 115
+                  C 138 124, 144 124, 145 117
+                  L 150 51
+                  C 152 33, 174 35, 174 53
+                  L 168 148
+                  C 167 162, 174 166, 183 156
+                  L 204 132
+                  C 214 120, 232 131, 223 147
+                  C 213 166, 198 192, 176 218
+                  C 163 234, 156 248, 152 264
+                  Z" />
 
-              <!-- Índice ri (Celeste) -->
-              <g class="finger-unit" id="fg-ri" data-finger="ri" transform="translate(208, 116)">
-                <circle class="finger-pulse-ring tip-ri" cx="0" cy="0" r="28" />
-                <circle class="finger-tip-pad tip-ri" cx="0" cy="0" r="26" />
-                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="5.5" />
-              </g>
+                <ellipse class="hand-palm-cushion" cx="118" cy="186" rx="46" ry="44" fill="url(#palm-cushion-grad)" />
+                <path class="hand-crease" d="M 55 152 Q 82 142 110 144 Q 138 144 160 153" />
+                <path class="hand-crease" d="M 156 176 Q 170 202 152 232" />
+                <path class="hand-crease hand-crease--soft" d="M 32 114 Q 39 116 47 113 M 72 80 Q 81 82 89 80 M 111 66 Q 120 68 129 66 M 153 84 Q 162 86 170 84" />
 
-              <!-- Corazón rm (Amarillo) -->
-              <g class="finger-unit" id="fg-rm" data-finger="rm" transform="translate(360, 54)">
-                <circle class="finger-pulse-ring tip-rm" cx="0" cy="0" r="30" />
-                <circle class="finger-tip-pad tip-rm" cx="0" cy="0" r="28" />
-                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="6" />
-              </g>
+                <g class="finger-unit" id="fg-rp" data-finger="rp" transform="translate(36, 90)">
+                  <circle class="finger-pulse-ring tip-rp" cx="0" cy="0" r="10" />
+                  <circle class="finger-tip-pad tip-rp" cx="0" cy="0" r="8.5" />
+                  <ellipse class="finger-tip-shine" cx="-2.5" cy="-2.5" rx="2.6" ry="1.8" />
+                </g>
 
-              <!-- Anular rr (Naranja) -->
-              <g class="finger-unit" id="fg-rr" data-finger="rr" transform="translate(480, 108)">
-                <circle class="finger-pulse-ring tip-rr" cx="0" cy="0" r="28" />
-                <circle class="finger-tip-pad tip-rr" cx="0" cy="0" r="26" />
-                <ellipse class="finger-tip-shine" cx="-8" cy="-8" rx="9" ry="5.5" />
-              </g>
+                <g class="finger-unit" id="fg-rr" data-finger="rr" transform="translate(80, 48)">
+                  <circle class="finger-pulse-ring tip-rr" cx="0" cy="0" r="10.5" />
+                  <circle class="finger-tip-pad tip-rr" cx="0" cy="0" r="9.2" />
+                  <ellipse class="finger-tip-shine" cx="-2.6" cy="-2.6" rx="2.8" ry="1.9" />
+                </g>
 
-              <!-- Meñique rp (Lila) -->
-              <g class="finger-unit" id="fg-rp" data-finger="rp" transform="translate(612, 264)">
-                <circle class="finger-pulse-ring tip-rp" cx="0" cy="0" r="26" />
-                <circle class="finger-tip-pad tip-rp" cx="0" cy="0" r="24" />
-                <ellipse class="finger-tip-shine" cx="-7" cy="-7" rx="8" ry="5" />
+                <g class="finger-unit" id="fg-rm" data-finger="rm" transform="translate(120, 28)">
+                  <circle class="finger-pulse-ring tip-rm" cx="0" cy="0" r="11" />
+                  <circle class="finger-tip-pad tip-rm" cx="0" cy="0" r="9.8" />
+                  <ellipse class="finger-tip-shine" cx="-2.8" cy="-2.8" rx="3" ry="2" />
+                </g>
+
+                <g class="finger-unit" id="fg-ri" data-finger="ri" transform="translate(162, 52)">
+                  <circle class="finger-pulse-ring tip-ri" cx="0" cy="0" r="10.5" />
+                  <circle class="finger-tip-pad tip-ri" cx="0" cy="0" r="9.4" />
+                  <ellipse class="finger-tip-shine" cx="-2.6" cy="-2.6" rx="2.8" ry="1.9" />
+                </g>
+
+                <g class="finger-unit" id="fg-thumb-r" data-finger="thumb" transform="translate(212, 141)">
+                  <circle class="finger-pulse-ring tip-thumb" cx="0" cy="0" r="10.5" />
+                  <circle class="finger-tip-pad tip-thumb" cx="0" cy="0" r="9" />
+                  <ellipse class="finger-tip-shine" cx="-2.5" cy="-2.5" rx="2.7" ry="1.8" />
+                </g>
               </g>
             </svg>
           </div>
@@ -417,27 +502,51 @@
     <div id="start-screen" class="start-screen">
         <div class="start-box">
           <div class="start-mascot-header">
-            <img class="start-mascot-img mascot-bounce" src="assets/robot_happy.webp" alt="Roby saludando alegremente" />
+            <div class="start-mascot-portrait" id="start-mascot-portrait">
+              <img class="start-mascot-img mascot-bounce" src="assets/robot_happy.webp" alt="Roby saludando alegremente" />
+            </div>
             <div class="start-mascot-dialogue">
               <div class="dialogue-name-row">
-                <p class="dialogue-name">¡Hola, supermecanógrafo/a!</p>
+                <p class="dialogue-name">¡Hola, <span id="start-greeting-name">supermecanógrafo/a</span>!</p>
                 <span id="start-roby-rank" class="roby-rank-tag">🥋 Cinturón Blanco</span>
+                <button id="profile-switcher-btn" class="profile-pill-btn" type="button" title="Cambiar o crear perfil de jugador">
+                  <span id="active-profile-avatar">🦊</span>
+                  <span id="active-profile-name">Jugador 1</span>
+                  <span aria-hidden="true">▾</span>
+                </button>
+                <label class="player-name-pill" for="player-name-input" title="Tu nombre de explorador en las historias de Roby">
+                  <span aria-hidden="true">👤</span>
+                  <input id="player-name-input" class="player-name-input" type="text" maxlength="16" value="Explorador" placeholder="Explorador" aria-label="Nombre de explorador" />
+                </label>
               </div>
-              <p class="dialogue-speech">Soy <strong>Roby</strong>, tu compañero de aventuras. ¡Aprenderemos a teclear como magos jugando!</p>
+              <p class="dialogue-speech" id="start-dialogue-speech">Soy <strong>Roby</strong>, tu compañero de aventuras. ¡Aprenderemos a teclear y reparar nuestra nave jugando!</p>
             </div>
           </div>
 
           <h1>Mecano Aventura 🚀</h1>
           <p class="start-subtitle">Elige tu nivel en el mapa y prepárate para divertirte:</p>
 
-          <!-- 🗺️ Mapa de Mundos Interactivo -->
+          <!-- 🗺️ Mapa de Mundos Interactivo en 2 niveles -->
           <div class="levels-map-container" id="levels-map-container">
             <div class="levels-map-header">
               <span class="map-title">🗺️ Mapa de Aventuras</span>
-              <span class="map-stars-badge">⭐ <span id="total-stars-count">0</span> / 24 estrellas</span>
+              <div class="map-header-actions">
+                <button id="magic-practice-btn" class="magic-practice-pill hidden" type="button" title="Practica tus teclas pendientes sin perder estrellas">🎯 Repaso Mágico <span class="magic-keys-count" id="magic-keys-count">0</span></button>
+                <button id="open-analytics-btn" class="map-tool-pill" type="button" title="Ver radiografía de teclas, dedos y evolución">📊 Progreso</button>
+                <button id="open-custom-texts-btn" class="map-tool-pill" type="button" title="Crea o importa tus propios textos y dictados">📝 Mis Textos</button>
+                <button id="open-arcade-btn" class="map-tool-pill map-tool-pill--arcade" type="button" title="Minijuegos arcade de 60 segundos">🕹️ Arcade</button>
+                <button id="open-backpack-btn" class="backpack-pill-btn" type="button" title="Abre la Mochila de Roby para ver tus medallas, nave, temas y sonidos">🎒 Mochila</button>
+                <span class="map-stars-badge">⭐ <span id="total-stars-count">0</span> / 96 estrellas</span>
+              </div>
             </div>
-            <div class="levels-map-grid" id="levels-map-grid" role="group" aria-label="Selector de niveles interactivo">
-              <!-- Casillas de niveles generadas dinámicamente con candados y estrellas -->
+            <div class="levels-map-grid" id="levels-map-grid" role="group" aria-label="Selector de 8 mundos">
+              <!-- Vista 1: 8 Mundos generados dinámicamente -->
+            </div>
+            <div class="world-stages-band" id="world-stages-band" aria-label="Subniveles del mundo seleccionado">
+              <div class="world-band-header" id="selected-world-header"></div>
+              <div class="world-stages-path" id="world-stages-path" role="group" aria-label="Camino de 4 subniveles">
+                <!-- Vista 2: Camino 1 -> 2 -> 3 -> 4 de subniveles -->
+              </div>
             </div>
           </div>
 
@@ -541,13 +650,231 @@
             palabras fantásticas.
           </div>
           <div class="level-complete-stats-summary" id="level-complete-stats-summary"></div>
+          <div id="world-reward-unlock" class="world-reward-unlock hidden" aria-live="polite">
+            <div class="world-reward-medals" id="world-reward-unlock-content"></div>
+            <button id="equip-world-reward-btn" class="equip-world-reward-btn hidden" type="button">✨ Equipar premio</button>
+          </div>
           <div class="level-complete-mascot-speech" id="level-complete-mascot-speech">
             "¡Eres un as del teclado! ¡Cada día escribes más rápido y mejor!"
           </div>
           <div class="level-complete-buttons">
+            <button id="post-practice-btn" class="magic-practice-post-btn hidden" type="button">🎯 Repaso Mágico</button>
             <button id="retry-level-btn" class="pulse-button hidden">¡Reintentar Desafío! 🔄</button>
             <button id="next-level-btn" class="pulse-button">¡Siguiente Aventura! 🚀</button>
           </div>
+        </div>
+      </div>
+
+      <!-- 🎒 Modal de la Mochila de Roby -->
+      <div id="backpack-modal" class="backpack-modal hidden" role="dialog" aria-modal="true" aria-labelledby="backpack-modal-title">
+        <div class="backpack-box">
+          <div class="backpack-header">
+            <div class="backpack-title-group">
+              <h2 id="backpack-modal-title">🎒 Mochila de Roby</h2>
+              <p class="backpack-subtitle">¡Reconstruye la nave, colecciona medallas y personaliza teclado, sonidos y premios!</p>
+            </div>
+            <button id="close-backpack-btn" class="close-settings-btn" type="button" aria-label="Cerrar mochila">✖</button>
+          </div>
+
+          <div class="backpack-preview-card">
+            <div class="backpack-preview-wrapper" id="backpack-preview-wrapper">
+              <img class="backpack-preview-img" src="assets/robot_happy.webp" alt="Vista previa de Roby con tus premios equipados" />
+            </div>
+            <div class="backpack-preview-info">
+              <div class="backpack-equipped-summary" id="backpack-equipped-summary">Personaliza a Roby</div>
+              <div class="backpack-counts-row" id="backpack-counts-row">🏅 0/8 medallas · ✨ 0/8 accesorios</div>
+            </div>
+          </div>
+
+          <!-- 🚀 Tira de reconstrucción de la Nave de Roby (0/8 piezas) -->
+          <div class="backpack-section backpack-ship-section" id="backpack-ship-section">
+            <div class="backpack-ship-header">
+              <h3 class="backpack-section-title">🚀 Nave de Roby (<span id="ship-parts-count">0</span>/8 piezas)</h3>
+              <div class="backpack-ship-progress-bar">
+                <div class="backpack-ship-bar-fill" id="backpack-ship-bar-fill"></div>
+              </div>
+            </div>
+            <div class="backpack-ship-strip" id="backpack-ship-strip"></div>
+          </div>
+
+          <div class="backpack-section">
+            <h3 class="backpack-section-title">🏅 Medallas de los 8 Mundos</h3>
+            <div class="backpack-medals-grid" id="backpack-medals-grid"></div>
+          </div>
+
+          <div class="backpack-section">
+            <h3 class="backpack-section-title">✨ Marcos e Insignias para Roby</h3>
+            <div class="backpack-rewards-grid" id="backpack-rewards-grid"></div>
+          </div>
+
+          <div class="backpack-section">
+            <h3 class="backpack-section-title">🎨 Temas de Teclado</h3>
+            <div class="backpack-themes-grid" id="backpack-themes-grid"></div>
+          </div>
+
+          <div class="backpack-section">
+            <h3 class="backpack-section-title">🎵 Paquetes de Sonido</h3>
+            <div class="backpack-sounds-grid" id="backpack-sounds-grid"></div>
+          </div>
+
+          <div class="backpack-section">
+            <h3 class="backpack-section-title">🕹️ Insignias Arcade</h3>
+            <div class="backpack-arcade-badges-grid" id="backpack-arcade-badges-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 👥 Modal de Perfiles Locales (Hasta 3 jugadores) -->
+      <div id="profiles-modal" class="feature-modal hidden" role="dialog" aria-modal="true" aria-labelledby="profiles-modal-title">
+        <div class="feature-modal-box feature-modal-box--sm">
+          <div class="feature-modal-header">
+            <div>
+              <h2 id="profiles-modal-title">👥 Perfiles de Jugadores</h2>
+              <p class="feature-modal-subtitle">Cada jugador guarda sus propias estrellas, cinturón, estadísticas y textos.</p>
+            </div>
+            <button id="close-profiles-btn" class="close-settings-btn" type="button" aria-label="Cerrar perfiles">✖</button>
+          </div>
+          <div id="profiles-list" class="profiles-list"></div>
+          <form id="profile-create-form" class="profile-create-form">
+            <div class="profile-create-title">➕ Nuevo Perfil (máx. 3)</div>
+            <div class="profile-avatar-picker" id="new-profile-avatar-picker" role="radiogroup" aria-label="Elige un avatar">
+              <button type="button" class="avatar-choice is-selected" data-avatar="🦊">🦊</button>
+              <button type="button" class="avatar-choice" data-avatar="🐼">🐼</button>
+              <button type="button" class="avatar-choice" data-avatar="🦁">🦁</button>
+              <button type="button" class="avatar-choice" data-avatar="🐸">🐸</button>
+              <button type="button" class="avatar-choice" data-avatar="🦄">🦄</button>
+              <button type="button" class="avatar-choice" data-avatar="🚀">🚀</button>
+              <button type="button" class="avatar-choice" data-avatar="🤖">🤖</button>
+              <button type="button" class="avatar-choice" data-avatar="🌟">🌟</button>
+            </div>
+            <div class="profile-create-row">
+              <input id="new-profile-name" class="feature-input" type="text" maxlength="16" placeholder="Nombre del jugador..." aria-label="Nombre del nuevo perfil" />
+              <button id="create-profile-btn" class="feature-primary-btn" type="submit">Crear</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- 📊 Modal Radiografía de Progreso -->
+      <div id="analytics-modal" class="feature-modal hidden" role="dialog" aria-modal="true" aria-labelledby="analytics-modal-title">
+        <div class="feature-modal-box feature-modal-box--lg">
+          <div class="feature-modal-header">
+            <div>
+              <h2 id="analytics-modal-title">📊 Radiografía de Progreso</h2>
+              <p class="feature-modal-subtitle">Observa qué teclas dominas, la fuerza de cada dedo y tu evolución por sesión.</p>
+            </div>
+            <button id="close-analytics-btn" class="close-settings-btn" type="button" aria-label="Cerrar progreso">✖</button>
+          </div>
+
+          <div class="analytics-top-bar">
+            <div id="analytics-summary" class="analytics-summary-row"></div>
+            <button id="train-weakest-btn" class="train-weakest-btn" type="button">🎯 Entrenar mis 4 teclas más flojas</button>
+          </div>
+
+          <div class="analytics-section">
+            <h3>🗺️ Mapa de Calor del Teclado</h3>
+            <div id="analytics-heatmap" class="analytics-heatmap-keyboard"></div>
+          </div>
+
+          <div class="analytics-bottom-grid">
+            <div class="analytics-section">
+              <h3>🖐️ Fuerza por Dedo</h3>
+              <div id="analytics-fingers" class="analytics-fingers-bars"></div>
+            </div>
+            <div class="analytics-section">
+              <h3>📈 Evolución (PPM y Acierto)</h3>
+              <div id="analytics-chart" class="analytics-chart-container"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 📝 Modal Mis Textos Personalizados -->
+      <div id="custom-texts-modal" class="feature-modal hidden" role="dialog" aria-modal="true" aria-labelledby="custom-texts-modal-title">
+        <div class="feature-modal-box feature-modal-box--lg">
+          <div class="feature-modal-header">
+            <div>
+              <h2 id="custom-texts-modal-title">📝 Mis Textos y Dictados</h2>
+              <p class="feature-modal-subtitle">Practica palabras del cole, dictados, catalán (à è ò ç l·l) o inglés sin afectar las estrellas del mapa.</p>
+            </div>
+            <button id="close-custom-texts-btn" class="close-settings-btn" type="button" aria-label="Cerrar mis textos">✖</button>
+          </div>
+
+          <div class="custom-texts-layout">
+            <div class="custom-texts-sidebar">
+              <div class="custom-texts-list-head">
+                <span>📚 Paquetes guardados</span>
+                <div class="custom-texts-io-actions">
+                  <button id="new-custom-pack-btn" class="feature-mini-btn" type="button" title="Crear nuevo paquete">➕ Nuevo</button>
+                  <button id="import-custom-pack-btn" class="feature-mini-btn" type="button" title="Importar paquete JSON">📥 Importar</button>
+                  <input id="import-custom-pack-file" type="file" accept=".json,application/json" class="hidden" />
+                </div>
+              </div>
+              <div id="custom-texts-list" class="custom-texts-list"></div>
+            </div>
+
+            <form id="custom-text-form" class="custom-text-form">
+              <input type="hidden" id="custom-pack-id" value="" />
+              <div class="custom-form-row">
+                <label class="custom-field custom-field--grow">
+                  <span>Título del paquete</span>
+                  <input id="custom-pack-title" class="feature-input" type="text" maxlength="40" placeholder="Ej: Dictado de animales" required />
+                </label>
+                <label class="custom-field">
+                  <span>Icono</span>
+                  <select id="custom-pack-icon" class="feature-input">
+                    <option value="📝">📝</option>
+                    <option value="🐾">🐾</option>
+                    <option value="🌍">🌍</option>
+                    <option value="📚">📚</option>
+                    <option value="🌟">🌟</option>
+                    <option value="🚀">🚀</option>
+                    <option value="🎨">🎨</option>
+                  </select>
+                </label>
+                <label class="custom-field">
+                  <span>División</span>
+                  <select id="custom-pack-split" class="feature-input">
+                    <option value="lines">Por líneas / frases</option>
+                    <option value="paragraphs">Por párrafos</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="custom-field">
+                <span>Contenido del texto (escribe o pega aquí)</span>
+                <textarea id="custom-pack-body" class="custom-pack-textarea" rows="6" placeholder="Escribe cada palabra o frase en una línea, o separa párrafos con una línea en blanco..."></textarea>
+              </label>
+
+              <div class="custom-form-footer">
+                <span id="custom-pack-preview-count" class="custom-preview-count">0 elementos listos</span>
+                <div class="custom-form-buttons">
+                  <button id="save-custom-pack-btn" class="feature-secondary-btn" type="submit">💾 Guardar</button>
+                  <button id="play-editor-pack-btn" class="feature-primary-btn" type="button">▶ Guardar y Jugar</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🕹️ Modal Arcade de Roby (Minijuegos 60s) -->
+      <div id="arcade-modal" class="feature-modal hidden" role="dialog" aria-modal="true" aria-labelledby="arcade-modal-title">
+        <div class="feature-modal-box feature-modal-box--lg">
+          <div class="feature-modal-header">
+            <div>
+              <h2 id="arcade-modal-title">🕹️ Arcade de Roby (60 segundos)</h2>
+              <p class="feature-modal-subtitle">Partidas rápidas sin Game Over, usando solo las letras que ya conoces.</p>
+            </div>
+            <div class="arcade-header-controls">
+              <div class="arcade-pace-toggle" role="group" aria-label="Ritmo del Arcade">
+                <button id="arcade-pace-suave" type="button" class="pace-btn is-active" data-pace="suave">🐢 Suave</button>
+                <button id="arcade-pace-turbo" type="button" class="pace-btn" data-pace="turbo">⚡ Turbo</button>
+              </div>
+              <button id="close-arcade-btn" class="close-settings-btn" type="button" aria-label="Cerrar arcade">✖</button>
+            </div>
+          </div>
+          <div id="arcade-games-grid" class="arcade-games-grid"></div>
         </div>
       </div>
   </div>

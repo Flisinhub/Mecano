@@ -13,10 +13,16 @@ const jsDir = path.join(rootDir, "js");
 
 const MODULE_ORDER = [
   "levels.js",
-  "progress.js",
+  "voice_manifest.js",
   "speech.js",
+  "audio_sfx.js",
   "mascot.js",
   "keyboard.js",
+  "rewards.js",
+  "progress.js",
+  "custom_texts.js",
+  "analytics.js",
+  "arcade.js",
   "confetti.js",
   "main.js"
 ];

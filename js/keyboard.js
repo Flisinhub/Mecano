@@ -2,7 +2,7 @@
 // TECLADO ISO-ES, CLICS VIRTUALES Y GUÍA DE MANITAS SVG
 // =============================================================================
 
-import { KIDS_LEVELS } from "./levels.js";
+import { STAGES } from "./levels.js";
 
 /** Metadatos visuales y de color para cada dedo de las manos SVG. */
 export const FINGER_MAP = {
@@ -22,7 +22,10 @@ export const FINGER_MAP = {
 const ACCENT_STRIP_MAP = {
   "á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u",
   "Á": "a", "É": "e", "Í": "i", "Ó": "o", "Ú": "u",
-  "ü": "u", "Ü": "u"
+  "à": "a", "è": "e", "ò": "o",
+  "À": "a", "È": "e", "Ò": "o",
+  "ü": "u", "Ü": "u",
+  "ï": "i", "Ï": "i"
 };
 
 const ACUTE_MAP = {
@@ -30,7 +33,12 @@ const ACUTE_MAP = {
   A: "Á", E: "É", I: "Í", O: "Ó", U: "Ú"
 };
 
-const DIAERESIS_MAP = { u: "ü", U: "Ü" };
+const GRAVE_MAP = {
+  a: "à", e: "è", o: "ò",
+  A: "À", E: "È", O: "Ò"
+};
+
+const DIAERESIS_MAP = { u: "ü", U: "Ü", i: "ï", I: "Ï" };
 
 const SHIFT_NUMBER_MAP = {
   "1": "!", "2": '"', "3": "·", "4": "$", "5": "%",
@@ -44,7 +52,9 @@ const CHAR_TO_BASE_KEY = {
   "\\": "º", "{": "´", "}": "ç", "[": "`", "]": "+",
   "ª": "º", ">": "<", "^": "`", "`": "`", "*": "+",
   "+": "+", ";": ",", ",": ",", ":": ".", ".": ".",
-  "?": "'", "'": "'", "¿": "¡", "¡": "¡", "_": "-", "-": "-"
+  "?": "'", "'": "'", "¿": "¡", "¡": "¡", "_": "-", "-": "-",
+  "à": "a", "è": "e", "ò": "o", "À": "a", "È": "e", "Ò": "o",
+  "ï": "i", "Ï": "i", "ç": "ç", "Ç": "ç"
 };
 
 const ALTGR_VIRTUAL_MAP = {
@@ -85,20 +95,38 @@ export function getDiaeresisChar(baseChar) {
   return DIAERESIS_MAP[baseChar] || baseChar;
 }
 
+export function getGraveChar(baseChar) {
+  return GRAVE_MAP[baseChar] || baseChar;
+}
+
 export function getShiftNumberChar(numberKey) {
   return SHIFT_NUMBER_MAP[numberKey] || numberKey;
 }
 
 export function hasAccent(char) {
-  return /[áéíóúÁÉÍÓÚüÜ]/.test(char);
+  return /[áéíóúÁÉÍÓÚüÜïÏ]/.test(char);
 }
 
 export function hasDiaeresis(char) {
-  return /[üÜ]/.test(char);
+  return /[üÜïÏ]/.test(char);
+}
+
+export function hasGraveAccent(char) {
+  return /[àèòÀÈÒ]/.test(char);
 }
 
 export function requiresShift(char) {
-  return /[!"·$%&/()\=?¿ª>*^]/.test(char);
+  return /[!"·$%&/()=;:?_¿ª>*^]/.test(char);
+}
+
+/** Devuelve el identificador de dedo ("lp".."rp", "thumb") asociado a una tecla o símbolo. */
+export function getFingerForKey(keyToken) {
+  if (!keyToken || keyToken === " ") return "thumb";
+  if (keyToken === "Enter" || keyToken === "\n" || keyToken === "´" || keyToken === "`") return "rp";
+  if (keyToken === "Shift") return "lp";
+  const baseChar = getKeyBaseChar(keyToken);
+  const el = document.querySelector(`.key[data-key="${baseChar}"]`);
+  return el?.dataset.finger || "li";
 }
 
 export function requiresAltGr(char) {
@@ -108,28 +136,34 @@ export function requiresAltGr(char) {
 /** Resuelve el selector data-key físico correspondiente a cualquier carácter ISO-ES. */
 export function getKeyBaseChar(char) {
   if (CHAR_TO_BASE_KEY[char]) return CHAR_TO_BASE_KEY[char];
-  if (/^[áéíóúÁÉÍÓÚüÜ]$/.test(char)) return getCharWithoutAccent(char).toLowerCase();
+  if (/^[áéíóúÁÉÍÓÚüÜïÏàèòÀÈÒ]$/.test(char)) return getCharWithoutAccent(char).toLowerCase();
   if (/^[0-9]$/.test(char)) return char;
   if (/^[a-zñç]$/i.test(char)) return char.toLowerCase();
   return char;
 }
 
-/** Alterna la visibilidad de teclas según el modo infantil/completo y lo que exige el nivel. */
-export function updateKeyboardVisibility(difficultyKey, keyboardType) {
+/** Alterna la visibilidad de teclas según el modo infantil/completo y lo que exige el nivel o texto. */
+export function updateKeyboardVisibility(difficultyKey, keyboardType, customText = "") {
   const keyboard = document.getElementById("keyboard");
   if (!keyboard) return;
 
-  const levelConfig = KIDS_LEVELS[difficultyKey];
-  const levelText = levelConfig ? levelConfig.words.map((w) => w.text).join("") : "";
+  const levelConfig = STAGES[difficultyKey];
+  const rawLevelText = levelConfig ? levelConfig.words.map((w) => w.text).join("") : "";
+  const levelText = rawLevelText.replace(/\{NOMBRE\}/g, "");
+  const allowedText = Array.isArray(levelConfig?.allowedKeys) ? levelConfig.allowedKeys.join("") : "";
+  const cleanCustomText = String(customText || "").replace(/\{NOMBRE\}/g, "");
+  const scopeText = `${levelText}${allowedText}${cleanCustomText}`;
 
   keyboard.classList.toggle("keyboard-infantil", keyboardType === "infantil");
-  keyboard.classList.toggle("keyboard-needs-shift", /[A-ZÑÁÉÍÓÚÜ!"·$%&/()=;:?_¿*^>]/.test(levelText));
-  keyboard.classList.toggle("keyboard-needs-numbers", /[0-9¡¿!?"·$%&/()='ª\\|@#~$]/.test(levelText));
-  keyboard.classList.toggle("keyboard-needs-accent", /[áéíóúÁÉÍÓÚüÜ]/.test(levelText));
-  keyboard.classList.toggle("keyboard-needs-enter", levelText.includes("\n"));
-  keyboard.classList.toggle("keyboard-needs-comma", /[,;]/.test(levelText));
-  keyboard.classList.toggle("keyboard-needs-period", /[.:]/.test(levelText));
-  keyboard.classList.toggle("keyboard-needs-dash", /[-_]/.test(levelText));
+  keyboard.classList.toggle("keyboard-needs-shift", /[A-ZÑÇÁÉÍÓÚÜÀÈÒÏ!"·$%&/()=;:?_¿*^>]/.test(scopeText));
+  keyboard.classList.toggle("keyboard-needs-numbers", /[0-9¡¿!?"·$%&/()='ª\\|@#~$]/.test(scopeText));
+  keyboard.classList.toggle("keyboard-needs-accent", /[áéíóúÁÉÍÓÚüÜïÏ´¨{]/.test(scopeText));
+  keyboard.classList.toggle("keyboard-needs-grave", /[àèòÀÈÒ`^[\]]/.test(scopeText));
+  keyboard.classList.toggle("keyboard-needs-cedilla", /[çÇ}]/.test(scopeText));
+  keyboard.classList.toggle("keyboard-needs-enter", scopeText.includes("\n"));
+  keyboard.classList.toggle("keyboard-needs-comma", /[,;]/.test(scopeText));
+  keyboard.classList.toggle("keyboard-needs-period", /[.:]/.test(scopeText));
+  keyboard.classList.toggle("keyboard-needs-dash", /[-_]/.test(scopeText));
 }
 
 function setHintCapsule(handLabel, badgeClass, badgeContent, isHtml = false) {
@@ -164,6 +198,17 @@ function applyHandStates(leftState, rightState) {
   if (handCardRight && rightState) handCardRight.classList.add(rightState);
 }
 
+function showAccentStepTwo(baseChar, baseFinger, baseFingerData) {
+  const isLeft = baseFingerData.hand === "left";
+  activateFingerIds(baseFinger);
+  applyHandStates(isLeft ? "is-active-hand" : "is-dimmed-hand", isLeft ? "is-dimmed-hand" : "is-active-hand");
+  setHintCapsule(
+    isLeft ? "👈 Mano Izquierda" : "👉 Mano Derecha",
+    `hint-badge dot-${baseFinger}`,
+    `2º Vocal ${baseChar.toUpperCase()} ${baseFingerData.emoji}`
+  );
+}
+
 /** Actualiza la iluminación de dedos en las manos SVG y la cápsula guía superior. */
 export function updateFingerGuide(nextChar, pendingAccent = null) {
   document.querySelectorAll(".finger-unit").forEach((fu) => fu.classList.remove("is-active-finger"));
@@ -195,15 +240,29 @@ export function updateFingerGuide(nextChar, pendingAccent = null) {
   const baseFingerData = FINGER_MAP[baseFinger] || FINGER_MAP.li;
   const isLeft = baseFingerData.hand === "left";
 
+  if (hasGraveAccent(nextChar)) {
+    if (pendingAccent === "grave") {
+      showAccentStepTwo(baseChar, baseFinger, baseFingerData);
+      return;
+    }
+
+    activateFingerIds("rp");
+    activateFingerIds(baseFinger);
+    applyHandStates(isLeft ? "is-active-hand" : "is-dimmed-hand", "is-active-hand");
+    setHintCapsule(
+      "",
+      "hint-badge hint-badge--combo",
+      `<span class="hint-step-pill dot-rp">1º Acento \` ${FINGER_MAP.rp.emoji}</span>` +
+        `<span class="hint-sep-arrow">➔</span>` +
+        `<span class="hint-step-pill dot-${baseFinger}">2º Vocal ${baseChar.toUpperCase()} ${baseFingerData.emoji}</span>`,
+      true
+    );
+    return;
+  }
+
   if (hasAccent(nextChar) && !hasDiaeresis(nextChar)) {
     if (pendingAccent === "accent") {
-      activateFingerIds(baseFinger);
-      applyHandStates(isLeft ? "is-active-hand" : "is-dimmed-hand", isLeft ? "is-dimmed-hand" : "is-active-hand");
-      setHintCapsule(
-        isLeft ? "👈 Mano Izquierda" : "👉 Mano Derecha",
-        `hint-badge dot-${baseFinger}`,
-        `2º Vocal ${baseChar.toUpperCase()} ${baseFingerData.emoji}`
-      );
+      showAccentStepTwo(baseChar, baseFinger, baseFingerData);
       return;
     }
 
@@ -222,6 +281,11 @@ export function updateFingerGuide(nextChar, pendingAccent = null) {
   }
 
   if (hasDiaeresis(nextChar)) {
+    if (pendingAccent === "diaeresis") {
+      showAccentStepTwo(baseChar, baseFinger, baseFingerData);
+      return;
+    }
+
     activateFingerIds("lp");
     activateFingerIds("rp");
     activateFingerIds(baseFinger);
@@ -315,26 +379,45 @@ export function highlightTargetKey(nextChar, pendingAccent = null) {
   }
 
   const baseKeyChar = getKeyBaseChar(nextChar);
+  const isUpper = nextChar === nextChar.toUpperCase() && nextChar !== nextChar.toLowerCase();
+
+  if (hasDiaeresis(nextChar)) {
+    if (pendingAccent !== "diaeresis") {
+      highlightShiftForBaseKey("´");
+      document.querySelector(".key-accent")?.classList.add("key--target");
+    } else if (isUpper) {
+      highlightShiftForBaseKey(baseKeyChar);
+    }
+    document.querySelector(`.key[data-key="${baseKeyChar}"]`)?.classList.add("key--target");
+    return;
+  }
+
+  if (hasGraveAccent(nextChar)) {
+    if (pendingAccent !== "grave") {
+      document.querySelector('.key[data-key="`"]')?.classList.add("key--target");
+    } else if (isUpper) {
+      highlightShiftForBaseKey(baseKeyChar);
+    }
+    document.querySelector(`.key[data-key="${baseKeyChar}"]`)?.classList.add("key--target");
+    return;
+  }
+
+  if (hasAccent(nextChar)) {
+    if (pendingAccent !== "accent") {
+      document.querySelector(".key-accent")?.classList.add("key--target");
+    } else if (isUpper) {
+      highlightShiftForBaseKey(baseKeyChar);
+    }
+    document.querySelector(`.key[data-key="${baseKeyChar}"]`)?.classList.add("key--target");
+    return;
+  }
 
   if (requiresAltGr(nextChar)) {
     document.querySelector(".key-altgr")?.classList.add("key--target");
   }
 
-  if (nextChar === nextChar.toUpperCase() && nextChar !== nextChar.toLowerCase()) {
+  if (isUpper || /[;:?_¿]/.test(nextChar) || requiresShift(nextChar)) {
     highlightShiftForBaseKey(baseKeyChar);
-  }
-
-  if (hasDiaeresis(nextChar) && !pendingAccent) {
-    highlightShiftForBaseKey(baseKeyChar);
-    document.querySelector(".key-accent")?.classList.add("key--target");
-  }
-
-  if (/[;:?_¿]/.test(nextChar) || requiresShift(nextChar)) {
-    highlightShiftForBaseKey(baseKeyChar);
-  }
-
-  if (hasAccent(nextChar) && !pendingAccent) {
-    document.querySelector(".key-accent")?.classList.add("key--target");
   }
 
   document.querySelector(`.key[data-key="${baseKeyChar}"]`)?.classList.add("key--target");
@@ -345,6 +428,7 @@ export function flashKey(keyChar, className, onRestoreTarget) {
   let keyEl;
   let needsShift = false;
   let needsAccent = false;
+  let needsGrave = false;
   let needsAltGr = false;
 
   if (keyChar === " ") {
@@ -352,13 +436,18 @@ export function flashKey(keyChar, className, onRestoreTarget) {
   } else if (keyChar === "\n" || keyChar === "Enter") {
     keyEl = document.querySelector(".key-enter");
   } else if (keyChar === "´" || keyChar === "¨") {
+    if (keyChar === "¨") needsShift = true;
     keyEl = document.querySelector(".key-accent");
+  } else if (keyChar === "`" || keyChar === "^") {
+    if (keyChar === "^") needsShift = true;
+    keyEl = document.querySelector('.key[data-key="`"]');
   } else {
     const baseKeyChar = getKeyBaseChar(keyChar);
     if (!baseKeyChar) return;
     if (keyChar === keyChar.toUpperCase() && keyChar !== keyChar.toLowerCase()) needsShift = true;
     if (hasDiaeresis(keyChar) || /[;:?_¿]/.test(keyChar) || requiresShift(keyChar)) needsShift = true;
-    if (hasAccent(keyChar)) needsAccent = true;
+    if (hasGraveAccent(keyChar)) needsGrave = true;
+    else if (hasAccent(keyChar)) needsAccent = true;
     if (requiresAltGr(keyChar)) needsAltGr = true;
     keyEl = document.querySelector(`.key[data-key="${baseKeyChar}"]`);
   }
@@ -374,6 +463,10 @@ export function flashKey(keyChar, className, onRestoreTarget) {
   }
   if (needsAccent) {
     const el = document.querySelector(".key-accent");
+    if (el) affectedModEls.push(el);
+  }
+  if (needsGrave) {
+    const el = document.querySelector('.key[data-key="`"]');
     if (el) affectedModEls.push(el);
   }
   if (needsAltGr) {
@@ -425,13 +518,18 @@ export function initVirtualKeyboardClicks({ onInput, onModifierClick }) {
       return;
     }
 
-    if (dataKey === "´") {
+    if (!virtualAltGrActive && dataKey === "´") {
       const shiftState = virtualShiftActive;
       if (virtualShiftActive) {
         virtualShiftActive = false;
         document.querySelectorAll(".key-shift").forEach((el) => el.classList.remove("key--target"));
       }
-      onInput({ key: "Dead", shiftKey: shiftState, preventDefault: () => {} });
+      onInput({ key: "Dead", code: "Quote", shiftKey: shiftState, preventDefault: () => {} });
+      return;
+    }
+
+    if (!virtualAltGrActive && !virtualShiftActive && dataKey === "`") {
+      onInput({ key: "Dead", code: "BracketLeft", shiftKey: false, preventDefault: () => {} });
       return;
     }
 

@@ -2,7 +2,7 @@
 // ROBY LA MASCOTA: SPRITES WEBP, ESTADOS, FRASES MOTIVACIONALES Y CONSEJOS
 // =============================================================================
 
-import { KIDS_LEVELS } from "./levels.js";
+import { STAGES } from "./levels.js";
 import { speakText } from "./speech.js";
 
 export const MASCOT_SPRITES = {
@@ -43,7 +43,7 @@ export const ROBY_PHRASES = {
     ],
     20: [
       "¡Modo robot súper maestro activado! ¡Imparable! 🤖💥",
-      "¡20 seguidas! ¡La magia de la mecanografía fluye en ti! 🪄✨"
+      "¡20 seguidas! ¡La magia de la mecanografía fluye en ti! ✨"
     ]
   },
   wordsCompleted: [
@@ -108,7 +108,7 @@ export const ROBY_TIPS = [
 
 const MOOD_UI_MAP = {
   happy: { avatarClass: "mascot-idle", badgeText: "Roby 🤖", badgeClass: "badge-happy" },
-  reading: { avatarClass: "mascot-thinking", badgeText: "Roby 📖", badgeClass: "badge-tip" },
+  reading: { avatarClass: "mascot-thinking", badgeText: "Roby ✨", badgeClass: "badge-tip" },
   thinking: { avatarClass: "mascot-thinking", badgeText: "Roby 💡", badgeClass: "badge-tip" },
   error: { avatarClass: "mascot-comfort", badgeText: "Roby 💖", badgeClass: "badge-comfort" },
   victory: { avatarClass: "mascot-cheering", badgeText: "Roby 🏆", badgeClass: "badge-victory" },
@@ -117,6 +117,7 @@ const MOOD_UI_MAP = {
 
 let mascotMood = "happy";
 let currentSpeechMessage = "";
+let lastLessonSpeech = "";
 let currentTipIndex = 0;
 let idleTimer = null;
 
@@ -151,7 +152,7 @@ export function getCurrentSpeechMessage() {
 }
 
 /** Actualiza avatar, placa de humor, bocadillo y opcionalmente reproduce voz. */
-export function setMascotMood(mood, speechMessage, shouldSpeak = false) {
+export function setMascotMood(mood, speechMessage, shouldSpeak = false, animateBubble = true) {
   mascotMood = mood;
   const ui = MOOD_UI_MAP[mood];
 
@@ -165,10 +166,11 @@ export function setMascotMood(mood, speechMessage, shouldSpeak = false) {
   }
 
   if (speechMessage && els.mascotSpeechText) {
+    const changed = currentSpeechMessage !== speechMessage;
     currentSpeechMessage = speechMessage;
     els.mascotSpeechText.textContent = speechMessage;
 
-    if (els.mascotBubble) {
+    if (els.mascotBubble && changed && animateBubble) {
       els.mascotBubble.classList.remove("bubble-pop");
       void els.mascotBubble.offsetWidth;
       els.mascotBubble.classList.add("bubble-pop");
@@ -208,29 +210,31 @@ export function clearIdleTimer() {
   }
 }
 
-/** Reinicia el temporizador que duerme a Roby tras 14 segundos sin teclas. */
+/** Reinicia el temporizador que duerme a Roby tras 45 segundos de pausa sin interrumpir con voz. */
 export function resetIdleTimer(canTriggerSleep) {
   clearIdleTimer();
   if (!canTriggerSleep) return;
 
   if (mascotMood === "sleeping") {
-    setMascotMood("happy", pickRandomPhrase(ROBY_PHRASES.wakeUp), false);
+    setMascotMood("reading", lastLessonSpeech || currentSpeechMessage, false, false);
   }
 
   idleTimer = setTimeout(() => {
-    setMascotMood("sleeping", "Zzz... ¿Te has dormido? Pulsa una tecla para despertar a Roby.", true);
-  }, 14000);
+    setMascotMood("sleeping", "Zzz... Tómate tu tiempo.", false, false);
+  }, 45000);
 }
 
 /** Actualiza el título limpio del header y el mensaje/consejo de la lección. */
-export function updateLessonInfo(difficultyKey, speakLesson = false) {
-  const lesson = KIDS_LEVELS[difficultyKey] || KIDS_LEVELS["1-indices"];
+export function updateLessonInfo(difficultyKey, speakLesson = false, customSpeech = null) {
+  const lesson = STAGES[difficultyKey] || STAGES["1-1"];
   if (!lesson) return;
+  const speechToUse = customSpeech || lesson.speech;
+  lastLessonSpeech = speechToUse;
   if (els.levelTitleDisplay) {
-    els.levelTitleDisplay.textContent = lesson.title || lesson.name;
+    els.levelTitleDisplay.textContent = lesson.title;
   }
   if (els.mascotLessonTip) {
     els.mascotLessonTip.textContent = lesson.tip;
   }
-  setMascotMood("reading", lesson.speech, speakLesson);
+  setMascotMood("reading", speechToUse, speakLesson, true);
 }
